@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovación, Emprendimiento y Creación de Valor — Unidad 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081327;
+    --navy-900:#0b1e3d;
+    --navy-800:#12294f;
+    --navy-700:#1c3661;
+    --navy-600:#2c4c7c;
+    --navy-500:#3e6096;
+    --blue-tint:#eef2f8;
+    --paper:#f7f5f0;
+    --paper-dark:#efece3;
+    --white:#ffffff;
+    --gray-100:#f2f3f5;
+    --gray-200:#e4e7ec;
+    --gray-400:#9aa3b2;
+    --gray-600:#5b6472;
+    --gray-800:#2b3140;
+    --terra:#b25a36;
+    --terra-light:#e8c9b8;
+    --good:#2f7a4f;
+    --good-bg:#e8f4ec;
+    --bad:#a83b2e;
+    --bad-bg:#faeae7;
+    --gold:#a5822f;
+    --radius:14px;
+    --radius-sm:8px;
+    --shadow:0 2px 10px rgba(11,30,61,0.06), 0 1px 2px rgba(11,30,61,0.08);
+    --shadow-lg:0 12px 40px rgba(11,30,61,0.16);
+    --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--navy-900);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:var(--serif); font-weight:600; color:var(--navy-900); margin:0 0 .5em 0; letter-spacing:-0.01em;}
+  p{margin:0 0 1em 0;}
+  a{color:inherit;}
+  button{font-family:var(--sans);}
+  ::selection{background:var(--terra-light);}
+
+  /* ---------- Layout shell ---------- */
+  #app{min-height:100vh; display:flex; flex-direction:column;}
+  .container{max-width:980px; margin:0 auto; padding:0 24px; width:100%;}
+  .container-narrow{max-width:760px; margin:0 auto; padding:0 24px; width:100%;}
+
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy-900);
+    color:var(--white);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .topbar-inner{
+    max-width:980px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .brand .course{
+    font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; color:var(--white);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .brand .unit{font-size:11px; color:#b9c3d6; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .score-chip{
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.14);
+    padding:6px 12px; border-radius:999px; font-size:12.5px; color:#dfe6f2; white-space:nowrap;
+  }
+  .score-chip strong{color:var(--white); font-weight:700;}
+
+  /* Stepper */
+  .stepper-wrap{background:var(--navy-800); border-bottom:1px solid rgba(255,255,255,0.06);}
+  .stepper{
+    max-width:980px; margin:0 auto; padding:10px 24px;
+    display:flex; align-items:center; gap:4px; overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .stepper::-webkit-scrollbar{display:none;}
+  .step{
+    display:flex; align-items:center; gap:6px; flex-shrink:0;
+    font-size:11.5px; color:#93a0b8; padding:4px 10px 4px 4px; border-radius:999px;
+  }
+  .step .dot{
+    width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; background:rgba(255,255,255,0.08); color:#93a0b8; flex-shrink:0;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .step.done .dot{background:var(--terra); color:var(--white); border-color:var(--terra);}
+  .step.active{color:var(--white); font-weight:700;}
+  .step.active .dot{background:var(--white); color:var(--navy-900); border-color:var(--white);}
+  .step-sep{width:14px; height:1px; background:rgba(255,255,255,0.14); flex-shrink:0;}
+
+  main{flex:1; width:100%;}
+  footer.appfoot{padding:28px 24px 40px; text-align:center; color:var(--gray-400); font-size:12px;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-size:14.5px; font-weight:700; letter-spacing:.01em;
+    padding:13px 26px; border-radius:10px; border:1px solid transparent;
+    cursor:pointer; transition:transform .12s ease, box-shadow .12s ease, background .15s ease, opacity .15s;
+    text-decoration:none;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--navy-900); color:var(--white); box-shadow:0 6px 18px rgba(11,30,61,0.28);}
+  .btn-primary:hover{background:var(--navy-800);}
+  .btn-primary:disabled{opacity:.4; cursor:not-allowed; box-shadow:none;}
+  .btn-accent{background:var(--terra); color:var(--white); box-shadow:0 6px 18px rgba(178,90,54,0.28);}
+  .btn-accent:hover{background:#9c4c2c;}
+  .btn-ghost{background:transparent; color:var(--navy-900); border-color:var(--gray-200);}
+  .btn-ghost:hover{border-color:var(--navy-500); background:var(--blue-tint);}
+  .btn-block{width:100%;}
+  .btn-sm{padding:9px 16px; font-size:13px;}
+
+  /* ---------- Screen generic ---------- */
+  .screen{animation:fadeIn .45s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--terra);
+    margin-bottom:10px; display:block;
+  }
+  .lede{font-size:17px; color:var(--gray-600); max-width:640px;}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:28px;
+  }
+  .card + .card{margin-top:16px;}
+
+  /* ================= WELCOME ================= */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(178,90,54,0.18), transparent 60%),
+      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+    color:var(--white);
+    padding:90px 24px 100px;
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(1000px 500px at 60% 20%, black, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:820px; margin:0 auto; text-align:center; position:relative;}
+  .hero .mark{
+    width:52px; height:52px; margin:0 auto 26px; border:1.5px solid rgba(255,255,255,0.5);
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    font-family:var(--serif); font-weight:700; font-size:19px; color:var(--white);
+  }
+  .hero .kicker{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra-light); font-weight:700; margin-bottom:18px;}
+  .hero h1{color:var(--white); font-size:clamp(28px,4.4vw,44px); line-height:1.12; margin-bottom:14px;}
+  .hero .subtitle{font-size:16.5px; color:#c7d1e3; margin-bottom:34px; font-weight:500;}
+  .hero .quote{
+    font-family:var(--serif); font-style:italic; font-size:clamp(17px,2.3vw,21px); line-height:1.55;
+    color:#eef1f7; max-width:660px; margin:0 auto 40px; font-weight:500;
+  }
+  .hero .quote::before{content:'“'; color:var(--terra);} .hero .quote::after{content:'”'; color:var(--terra);}
+  .hero-meta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:36px;}
+  .hero-pill{
+    border:1px solid rgba(255,255,255,0.22); color:#d7deec; font-size:12px; padding:7px 14px; border-radius:999px;
+    letter-spacing:.02em;
+  }
+  .author-credit{margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.14); font-size:12.5px; color:#9fabc4; max-width:520px; margin-left:auto; margin-right:auto;}
+  .author-credit strong{color:#d7deec;}
+
+  /* ================= BEFORE START ================= */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 40px;}
+  .skill-card{
+    background:var(--white); border:1px solid var(--gray-200); border-radius:12px; padding:18px 16px;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .skill-card .num{
+    font-family:var(--serif); font-weight:700; color:var(--terra); font-size:15px; flex-shrink:0;
+    width:26px; height:26px; border:1px solid var(--terra-light); border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .skill-card p{margin:0; font-size:13.8px; color:var(--gray-800); font-weight:600;}
+
+  .route{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    background:var(--navy-900); border-radius:var(--radius); padding:26px 22px; margin:20px 0 40px;
+  }
+  .route-step{color:var(--white); font-size:12.5px; font-weight:700; text-align:center; flex:1; min-width:90px; letter-spacing:.02em;}
+  .route-arrow{color:var(--terra-light); font-size:16px; flex-shrink:0;}
+
+  /* ================= CASE ================= */
+  .case-head{
+    background:var(--navy-900); color:var(--white); border-radius:var(--radius); padding:30px 30px 26px; margin-bottom:0;
+    position:relative;
+  }
+  .case-head .tag{display:inline-block; background:var(--terra); color:var(--white); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:14px;}
+  .case-head h2{color:var(--white); font-size:26px; margin-bottom:8px;}
+  .case-head .sub{color:#c3cce0; font-size:14.5px;}
+  .case-facts{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:22px; border-top:1px solid rgba(255,255,255,0.14); padding-top:18px;}
+  .case-facts div{padding:0 14px; border-left:1px solid rgba(255,255,255,0.14);}
+  .case-facts div:first-child{border-left:none; padding-left:0;}
+  .case-facts .k{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#9fabc4; margin-bottom:4px;}
+  .case-facts .v{font-size:13.5px; color:var(--white); font-weight:600;}
+
+  .tabs{display:flex; gap:4px; overflow-x:auto; margin-top:18px; border-bottom:1px solid var(--gray-200); scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    flex-shrink:0; background:transparent; border:none; padding:13px 16px; font-size:13.5px; font-weight:700;
+    color:var(--gray-400); cursor:pointer; border-bottom:2.5px solid transparent; white-space:nowrap;
+  }
+  .tab-btn.active{color:var(--navy-900); border-bottom-color:var(--terra);}
+  .tab-panel{padding:26px 2px 8px;}
+  .tab-panel h3{font-size:17px; margin-bottom:12px;}
+  .tab-panel h4{font-size:13.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--navy-600); margin:22px 0 10px;}
+  .tab-panel h4:first-child{margin-top:0;}
+
+  .data-row{
+    display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px dashed var(--gray-200); font-size:14px;
+  }
+  .data-row:last-child{border-bottom:none;}
+  .data-row .lbl{color:var(--gray-600);}
+  .data-row .val{font-weight:700; color:var(--navy-900); text-align:right;}
+
+  .quote-card{
+    background:var(--blue-tint); border-left:3px solid var(--terra); border-radius:0 10px 10px 0;
+    padding:16px 18px; margin-bottom:12px;
+  }
+  .quote-card p.q{font-family:var(--serif); font-style:italic; font-size:15px; color:var(--navy-900); margin-bottom:6px;}
+  .quote-card .who{font-size:12px; color:var(--gray-600); font-weight:600;}
+
+  .actor-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .actor-card{background:var(--gray-100); border-radius:10px; padding:14px 16px;}
+  .actor-card .role{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--terra); font-weight:700; margin-bottom:4px;}
+  .actor-card p{margin:0; font-size:13.3px; color:var(--gray-800);}
+
+  .warn-box{
+    background:var(--good-bg); border:1px solid #cfe6d7; border-radius:10px; padding:16px 18px; font-size:13.5px; color:#1f5c39; margin-top:6px;
+  }
+  .restriction-item{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; font-size:13.8px;}
+  .restriction-item .ico{color:var(--terra); font-weight:700; flex-shrink:0;}
+
+  textarea{
+    width:100%; border:1.5px solid var(--gray-200); border-radius:10px; padding:14px 16px; font-family:var(--sans);
+    font-size:14.5px; color:var(--navy-900); resize:vertical; min-height:110px; background:var(--white);
+  }
+  textarea:focus{outline:none; border-color:var(--navy-500);}
+  .field-label{font-size:13px; font-weight:700; color:var(--navy-800); margin-bottom:8px; display:block;}
+  .field-hint{font-size:12px; color:var(--gray-400); margin-top:6px;}
+  .wordcount{font-size:11.5px; color:var(--gray-400); text-align:right; margin-top:4px;}
+
+  .case-cta{display:flex; justify-content:flex-end; gap:12px; margin-top:26px; flex-wrap:wrap;}
+
+  /* ================= QUESTIONS ================= */
+  .qbar-wrap{background:var(--white); border-bottom:1px solid var(--gray-200); padding:16px 0;}
+  .qbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:10px;}
+  .qbar .lbl{font-size:13px; font-weight:700; color:var(--navy-900);}
+  .qbar .fmt{font-size:11.5px; color:var(--white); background:var(--navy-700); padding:4px 10px; border-radius:999px; font-weight:700;}
+  .progress-track{height:6px; background:var(--gray-200); border-radius:99px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--terra), var(--navy-700)); border-radius:99px; transition:width .4s ease;}
+
+  .q-block{margin-top:26px;}
+  .q-tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy-600); background:var(--blue-tint); padding:5px 11px; border-radius:6px; margin-bottom:14px;}
+  .q-section{margin-bottom:18px;}
+  .q-section .heading{font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--terra); margin-bottom:7px;}
+  .q-section .body{font-size:14.8px; color:var(--gray-800);}
+  .q-prompt{font-family:var(--serif); font-size:19px; font-weight:600; color:var(--navy-900); margin:22px 0 18px; line-height:1.4;}
+
+  .opt{
+    display:flex; gap:13px; align-items:flex-start; padding:15px 17px; border:1.5px solid var(--gray-200); border-radius:11px;
+    margin-bottom:10px; cursor:pointer; transition:border-color .12s, background .12s;
+  }
+  .opt:hover{border-color:var(--navy-500); background:var(--blue-tint);}
+  .opt .bullet{
+    width:22px; height:22px; border-radius:50%; border:1.5px solid var(--gray-400); flex-shrink:0; margin-top:1px;
+    display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:transparent;
+  }
+  .opt.selected{border-color:var(--navy-700); background:var(--blue-tint);}
+  .opt.selected .bullet{background:var(--navy-700); border-color:var(--navy-700); color:var(--white);}
+  .opt span.txt{font-size:14.7px; color:var(--navy-900); padding-top:1px;}
+  .opt.locked{cursor:default;}
+  .opt.correct-answer{border-color:var(--good); background:var(--good-bg);}
+  .opt.correct-answer .bullet{background:var(--good); border-color:var(--good); color:var(--white);}
+  .opt.wrong-answer{border-color:var(--bad); background:var(--bad-bg);}
+  .opt.wrong-answer .bullet{background:var(--bad); border-color:var(--bad); color:var(--white);}
+
+  .justify-block{margin-top:6px; margin-bottom:6px;}
+
+  .q-actions{display:flex; justify-content:flex-end; gap:12px; margin-top:22px;}
+
+  .feedback-panel{border-radius:12px; padding:22px 24px; margin-top:22px; animation:fadeIn .35s ease;}
+  .feedback-panel.ok{background:var(--good-bg); border:1px solid #c8e5d1;}
+  .feedback-panel.bad{background:var(--bad-bg); border:1px solid #f0c7bf;}
+  .feedback-panel .fb-title{font-family:var(--serif); font-weight:700; font-size:17px; margin-bottom:14px; display:flex; align-items:center; gap:9px;}
+  .feedback-panel.ok .fb-title{color:var(--good);}
+  .feedback-panel.bad .fb-title{color:var(--bad);}
+  .fb-icon{width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:800; flex-shrink:0;}
+  .feedback-panel.ok .fb-icon{background:var(--good);}
+  .feedback-panel.bad .fb-icon{background:var(--bad);}
+  .fb-row{margin-bottom:11px; font-size:14px;}
+  .fb-row:last-child{margin-bottom:0;}
+  .fb-row .fb-label{font-weight:800; color:var(--navy-900); display:block; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:3px;}
+  .fb-row .fb-text{color:var(--gray-800);}
+
+  .compare-box{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .compare-col{background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px;}
+  .compare-col h5{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--navy-600); margin:0 0 8px; font-weight:800;}
+  .compare-col p{font-size:13.6px; color:var(--gray-800); margin:0;}
+
+  /* ================= RESULTS ================= */
+  .score-hero{
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    border-radius:var(--radius); padding:44px 30px; text-align:center; color:var(--white); position:relative; overflow:hidden;
+  }
+  .score-hero .score-num{font-family:var(--serif); font-size:clamp(48px,8vw,72px); font-weight:700; line-height:1;}
+  .score-hero .score-num span{font-size:0.4em; color:#a9b6cf; font-weight:500;}
+  .score-hero .level-name{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--terra-light); font-weight:800; margin-top:14px;}
+  .score-hero .level-desc{max-width:520px; margin:10px auto 0; color:#d3dae9; font-size:14.5px;}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0;}
+  .stat-card{background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px; text-align:center;}
+  .stat-card .n{font-family:var(--serif); font-size:26px; font-weight:700; color:var(--navy-900);}
+  .stat-card .l{font-size:11.5px; color:var(--gray-600); margin-top:2px;}
+
+  .concept-list{display:flex; flex-direction:column; gap:9px; margin-top:10px;}
+  .concept-item{display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:9px; font-size:13.6px;}
+  .concept-item.good{background:var(--good-bg); color:#1f5c39;}
+  .concept-item.weak{background:var(--bad-bg); color:#8a3226;}
+  .concept-item .mark{font-weight:800; flex-shrink:0;}
+
+  .diag-grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px;}
+  .diag-item{border-left:3px solid var(--navy-700); padding:4px 0 4px 16px;}
+  .diag-item .q{font-weight:700; font-size:13.8px; color:var(--navy-900); margin-bottom:5px;}
+  .diag-item .a{font-size:14px; color:var(--gray-800);}
+
+  .badge-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px;}
+  .badge{border-radius:12px; padding:18px 12px; text-align:center; border:1.5px solid var(--gray-200); background:var(--white);}
+  .badge.earned{border-color:var(--terra); background:linear-gradient(180deg,#fff,#fbf1ea);}
+  .badge .bico{width:44px; height:44px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; background:var(--gray-100); font-size:19px; color:var(--gray-400);}
+  .badge.earned .bico{background:var(--terra); color:var(--white);}
+  .badge .bname{font-size:12px; font-weight:800; color:var(--navy-900);}
+  .badge.earned .bname{color:var(--navy-900);}
+  .badge:not(.earned){opacity:.5;}
+  .badge .bdesc{font-size:10.8px; color:var(--gray-400); margin-top:4px;}
+
+  .challenge-box{
+    background:var(--navy-900); color:var(--white); border-radius:var(--radius); padding:26px 28px; margin-top:24px;
+  }
+  .challenge-box .eyebrow{color:var(--terra-light);}
+  .challenge-box p{color:#dbe2ef; font-size:14.8px; margin:0;}
+
+  .hyp-compare{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+
+  /* ================= DEBATE ================= */
+  .debate-card{background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:24px 26px; margin-bottom:16px;}
+  .debate-card .dnum{
+    font-family:var(--serif); font-size:13px; font-weight:700; color:var(--terra); border:1px solid var(--terra-light);
+    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+  }
+  .debate-card .dq{font-family:var(--serif); font-size:18px; font-weight:600; color:var(--navy-900); margin-bottom:10px; line-height:1.4;}
+  .debate-card .dframe{font-size:13.6px; color:var(--gray-600); margin-bottom:14px;}
+
+  /* ================= APPLICATION ================= */
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .form-field{margin-bottom:0;}
+  .form-field.full{grid-column:1 / -1;}
+  select{
+    width:100%; border:1.5px solid var(--gray-200); border-radius:10px; padding:12px 14px; font-family:var(--sans);
+    font-size:14.5px; color:var(--navy-900); background:var(--white);
+  }
+  .summary-block{background:var(--gray-100); border-radius:12px; padding:22px; margin-top:22px; white-space:pre-wrap; font-size:13.8px; color:var(--navy-900); line-height:1.7;}
+
+  /* Utility */
+  .flex-between{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .mt-8{margin-top:8px;} .mt-16{margin-top:16px;} .mt-24{margin-top:24px;} .mt-32{margin-top:32px;} .mt-40{margin-top:40px;}
+  .mb-0{margin-bottom:0;}
+  .center{text-align:center;}
+  .muted{color:var(--gray-600);}
+  .small{font-size:12.5px;}
+
+  section.pad{padding:48px 0 64px;}
+
+  @media (max-width:760px){
+    .skills-grid{grid-template-columns:1fr;}
+    .case-facts{grid-template-columns:1fr 1fr; row-gap:14px;}
+    .case-facts div{border-left:none; padding-left:0;}
+    .actor-grid{grid-template-columns:1fr;}
+    .compare-box{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .badge-grid{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .route-arrow{display:none;}
+    .route{flex-direction:column; align-items:stretch;}
+    .hyp-compare{grid-template-columns:1fr;}
+    .hero{padding:64px 20px 72px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   DATA
+===================================================================== */
+const COURSE = {
+  title:"INNOVACIÓN, EMPRENDIMIENTO Y CREACIÓN DE VALOR",
+  unit:"UNIDAD 2 · EMPATÍA ESTRATÉGICA E IDENTIFICACIÓN DE NECESIDADES"
+};
+
+const STEPS = ["Inicio","Aprendizaje","Caso","Preguntas","Resultados","Debate","Aplicación"];
+
+const SECTORS = ["Educación","Salud","Tecnología","Servicios financieros","Comercio","Turismo",
+  "Agroindustria","Economía creativa","Servicios profesionales","Sector público","Manufactura",
+  "Economía social","Emprendimientos digitales"];
+
+const CASE = {
+  name:"Vitalis — Salud Conectada",
+  sector:"Salud digital · Economía plateada",
+  place:"Medellín (piloto en expansión a Bogotá)",
+  age:"18 meses de operación · ronda semilla",
+  context:`Vitalis es una startup de salud digital fundada hace 18 meses en Medellín por una ingeniera biomédica, un médico geriatra y una administradora. Con una ronda semilla de capital ángel y un fondo de impacto, construyó una aplicación dirigida a adultos mayores (65-85 años) y sus familias, pensada para atender una de las megatendencias más citadas para Colombia hacia 2030: la <strong>economía plateada</strong>, con una demanda creciente de salud, cuidado y movilidad para la población mayor.<br><br>
+  La app ofrece tres funciones: <strong>videoconsultas</strong> con médico general o geriatra, <strong>recordatorios inteligentes de medicamentos</strong>, y <strong>sincronización de signos vitales</strong> mediante una pulsera. Además, cuenta con un canal de mensajería con un "gestor de bienestar" —una persona real, no un bot— pensado originalmente como soporte técnico secundario.<br><br>
+  El equipo (7 personas) opera con un runway de 8 meses. Un socio B2B2C —una aseguradora— exige métricas de "consultas médicas completadas" para renovar su contrato de distribución, y los inversionistas presionan por una cifra de retención defendible para la próxima junta.`,
+  problem:`Antes de construir el producto, Vitalis encuestó a 300 personas mayores de 65 años en Medellín: el 78% dijo que "quisiera tener acceso más fácil a citas médicas" y el 65% afirmó que "le gustaría monitorear su salud desde casa". Con esa evidencia, el equipo construyó la app.<br><br>
+  Seis meses después del lanzamiento, las descargas van bien —impulsadas casi siempre por los hijos, que instalan la app en el teléfono de sus padres— pero <strong>solo el 12% de los usuarios registrados la usa activamente más de una vez al mes</strong>. En la próxima junta directiva, el equipo debe explicar por qué la "necesidad" que la encuesta validó no se está traduciendo en uso real.`,
+  users:[
+    {role:"Adulto mayor (usuario nominal)", desc:"65-85 años, estrato 3-5, Valle de Aburrá. Niveles de alfabetización digital muy variables. Valora la independencia y explícitamente rechaza la idea de \"ser una carga\" para sus hijos."},
+    {role:"Hijo/hija cuidador/a (pagador y decisor real)", desc:"35-55 años, generalmente quien descarga la app, paga la suscripción (~COP 79.000/mes) y en la práctica configura y usa buena parte de la app en nombre de sus padres."},
+    {role:"Gestor/a de bienestar", desc:"Personal de Vitalis, sin formación médica, encargado del canal de mensajería. Rol pensado como soporte secundario, hoy es el punto de mayor interacción con las familias."},
+    {role:"Geriatra aliado/a", desc:"Médico que atiende las videoconsultas agendadas. Reporta que cuando llama proactivamente (sin que el usuario inicie nada), la satisfacción sube notablemente."},
+    {role:"Aseguradora aliada (canal B2B2C)", desc:"Financia parte de las suscripciones a cambio de datos de uso. Mide el éxito del contrato exclusivamente en \"consultas médicas completadas por mes\"."},
+    {role:"Inversionistas (fondo de impacto + ángeles)", desc:"Exigen una métrica de retención defendible antes de la siguiente ronda; el runway es de 8 meses."}
+  ],
+  metrics:[
+    {lbl:"Uso activo mensual de videoconsultas", val:"12%"},
+    {lbl:"Uso activo semanal de recordatorios de medicamentos", val:"85%"},
+    {lbl:"Sincronización de la pulsera (mes 1 → mes 2)", val:"31% → 9%"},
+    {lbl:"Motivo #1 reportado de no sincronizar la pulsera", val:"\"Se quedó sin batería\""},
+    {lbl:"Uso semanal del canal con el gestor de bienestar", val:"47%"},
+    {lbl:"Mensajes al gestor de bienestar que NO son consultas médicas", val:"60%"},
+    {lbl:"Calificación en tienda de aplicaciones", val:"3.2 / 5"},
+    {lbl:"Adultos mayores encuestados que pidieron \"acceso más fácil a citas médicas\" (pre-lanzamiento)", val:"78%"}
+  ],
+  behaviors:[
+    "Dicen valorar la independencia y \"no ser una carga\" para sus hijos, pero en la práctica llaman a sus hijos para casi cualquier interacción con la app.",
+    "Dicen querer \"más contacto con médicos\", pero cuando el geriatra llama, muchos prefieren que el hijo esté presente o incluso responda por ellos.",
+    "Dicen que quieren \"monitorear su salud\" en la encuesta, pero la pulsera se queda sin cargar la mayoría de las semanas y no la recargan de forma proactiva.",
+    "El gestor de bienestar —diseñado como soporte técnico secundario— recibe muchos más mensajes de conversación general (el clima, la familia, cómo usar el celular, agradecimientos) que preguntas médicas.",
+    "Cuando el geriatra llama de forma proactiva (el usuario no tiene que iniciar nada), la satisfacción y el uso suben de forma notable: el patrón sugiere que prefieren \"ser buscados\" a \"tener que buscar\"."
+  ],
+  quotes:[
+    {q:"Yo no quiero molestar a mis hijos, pero tampoco entiendo bien estos botones tan pequeños.", who:"Adulto mayor, 74 años"},
+    {q:"Pago la app para quedarme tranquilo, no para que mi papá se vuelva experto en tecnología.", who:"Hijo cuidador, 42 años"},
+    {q:"Con Camila (la gestora de bienestar) hablo de todo, ella pregunta cómo dormí, cómo está mi nieta… me hace sentir que alguien se acuerda de mí.", who:"Adulto mayor, 81 años"},
+    {q:"Lo que más miedo me da no es que a mi mamá le pase algo médico, es enterarme tarde.", who:"Hija cuidadora, 50 años"},
+    {q:"Prefiero llamar directo al médico de toda la vida; la app me hace sentir que tengo que hacer todo yo por él.", who:"Reseña en tienda de aplicaciones (2 estrellas)"}
+  ],
+  restrictions:[
+    "Runway de 8 meses: cualquier pivote debe mostrar resultados medibles antes de la próxima ronda.",
+    "Equipo de solo 7 personas y presupuesto de desarrollo limitado para rediseños grandes.",
+    "El contrato con la aseguradora mide éxito como \"consultas médicas completadas\", no como bienestar percibido ni retención.",
+    "Los inversionistas piden una cifra de retención \"defendible\" para la próxima junta directiva.",
+    "La información disponible combina datos cuantitativos (encuestas, analítica de producto), cualitativos (15 entrevistas de profundidad con protocolo de \"cinco porqués\", 5 sesiones de shadowing en hogares) y secundarios (reseñas, un grupo de Facebook de cuidadores) — ninguna fuente por sí sola da la respuesta completa."
+  ]
+};
+
+/* ---- Preguntas ---- */
+const QUESTIONS = [
+{
+  id:1, format:"Selección múltiple", concept:"diagnostico",
+  conceptLabel:"Diagnóstico invertido (síntoma, mecanismo, causa raíz)",
+  context:"El equipo directivo de Vitalis reporta el problema así: \"Tenemos una tasa de uso activo mensual del 12% en videoconsultas, a pesar de que el 78% de los encuestados dijo querer más acceso a citas médicas.\"",
+  challenge:"Antes de proponer una solución, el equipo necesita separar los distintos niveles del diagnóstico: el síntoma (qué), el mecanismo (cómo) y la causa raíz (por qué).",
+  prompt:"¿Cuál de las siguientes afirmaciones corresponde únicamente al SÍNTOMA (el \"qué\"), y no a una causa raíz o mecanismo?",
+  options:[
+    "El uso activo mensual de videoconsultas es del 12%.",
+    "Los adultos mayores prefieren no iniciar procesos tecnológicos por sí mismos: valoran ser buscados, no buscar.",
+    "La verdadera necesidad no es el acceso médico, sino la tranquilidad del cuidador y la dignidad del adulto mayor.",
+    "La pulsera no se recarga porque no existe un ritual doméstico claro para hacerlo."
+  ],
+  correctIndex:0,
+  errorType:"Confundir el síntoma superficial (la cifra observable) con el mecanismo o la causa raíz que lo explica.",
+  feedback:{
+    correct:{
+      why:"La cifra del 12% es exactamente lo que el equipo observa y puede medir: la manifestación superficial del problema, tal como la describe la organización.",
+      concept:"Diagnóstico invertido — nivel \"¿Qué?\" (síntoma): la manifestación superficial, previa a cualquier interpretación.",
+      evidence:"El caso presenta la cifra como el dato que dispara la preocupación directiva, sin explicar todavía por qué ocurre.",
+      application:"En tu organización, antes de diagnosticar, separa siempre el número que ves (síntoma) de las hipótesis sobre por qué ocurre (mecanismo y causa raíz)."
+    },
+    incorrect:{
+      why:"Las otras opciones ya son interpretaciones —hipótesis sobre el mecanismo o la causa estructural—, no la simple manifestación observable del problema.",
+      correctAnswer:"La opción correcta es \"El uso activo mensual de videoconsultas es del 12%\": es un dato, no una interpretación.",
+      consider:"Antes de aceptar una explicación, pregúntate si estás describiendo lo que ves (síntoma) o ya estás interpretando por qué pasa (mecanismo/causa raíz).",
+      concept:"Diagnóstico invertido: ¿Qué? (síntoma) → ¿Cómo? (mecanismo) → ¿Por qué? (causa raíz estructural)."
+    }
+  }
+},
+{
+  id:2, format:"Verdadero / Falso argumentado", concept:"empatia",
+  conceptLabel:"Empatía estratégica vs. preferencias declaradas",
+  context:"El 78% de los adultos mayores encuestados antes del lanzamiento dijo querer \"acceso más fácil a citas médicas\". Basado en ese dato, Vitalis construyó su producto alrededor de la videoconsulta médica.",
+  challenge:"Un miembro de la junta directiva sostiene: \"Como la mayoría lo pidió en la encuesta, esa es la necesidad real que debemos seguir resolviendo.\"",
+  prompt:"¿Es correcta esta afirmación? Marca Verdadero o Falso y justifica tu decisión en el campo de abajo.",
+  isTrueFalse:true,
+  options:["Verdadero","Falso"],
+  correctIndex:1,
+  errorType:"Aceptar la preferencia declarada en una encuesta como si fuera, sin más, la necesidad estratégica real.",
+  justification:true,
+  modelReasoning:"La empatía estratégica no consiste en tomar literalmente lo que las personas dicen que quieren, sino en contrastar el discurso con el comportamiento observado. En el caso Vitalis, el comportamiento contradice la preferencia declarada: el uso de videoconsultas es bajísimo (12%) mientras que canales no anticipados —recordatorios (85%) y el gestor de bienestar (47%, con 60% de mensajes no médicos)— concentran el uso real. Esto sugiere que \"acceso a citas médicas\" es una necesidad explícita y racionalizada, pero probablemente no es la necesidad latente que más valor genera. Una encuesta capta lo que las personas creen que necesitan o lo que socialmente es más aceptable responder; la observación del comportamiento revela lo que realmente valoran.",
+  feedback:{
+    correct:{
+      why:"Es FALSO: una preferencia declarada en una encuesta es un punto de partida, no la conclusión del análisis de necesidades.",
+      concept:"Empatía estratégica: comprender el contexto, el comportamiento y las motivaciones —no solo el discurso— para identificar oportunidades reales.",
+      evidence:"El comportamiento contradice el discurso: solo 12% usa videoconsultas, mientras 85% usa recordatorios y 47% conversa activamente con el gestor de bienestar, mayoritariamente sobre temas no médicos.",
+      application:"Antes de construir sobre lo que un cliente \"pide\", contrasta esa afirmación con datos de comportamiento real; la brecha entre ambos suele señalar la oportunidad más valiosa."
+    },
+    incorrect:{
+      why:"Tomar la preferencia mayoritaria de una encuesta como la necesidad real ignora la brecha entre discurso y comportamiento que el propio caso documenta.",
+      correctAnswer:"La respuesta correcta es Falso: la necesidad explícita (acceso médico) no coincide con el patrón de uso observado.",
+      consider:"Compara siempre lo que la gente dice (discurso) con lo que efectivamente hace (comportamiento); esa contradicción es una fuente central de insight.",
+      concept:"Empatía estratégica vs. simple identificación de preferencias."
+    }
+  }
+},
+{
+  id:3, format:"Identificación de necesidades", concept:"empatia",
+  conceptLabel:"Necesidades latentes y motivo vs. motivación",
+  context:"Patrón de uso: recordatorios de medicamentos 85% semanal; videoconsultas 12% mensual; canal con el gestor de bienestar 47% semanal, con 60% de mensajes no médicos (\"cómo dormí\", \"cómo está mi nieta\", agradecimientos).",
+  challenge:"El equipo debe formular una hipótesis de necesidad latente —no articulada explícitamente por los usuarios— que explique mejor este patrón desigual de adopción.",
+  prompt:"¿Cuál de las siguientes hipótesis de necesidad latente está MEJOR sustentada por la evidencia del caso?",
+  options:[
+    "Los adultos mayores necesitan una interfaz con letra más grande y botones más simples.",
+    "Los adultos mayores y sus cuidadores necesitan, ante todo, sentir acompañamiento y reducir la ansiedad de forma constante, más que acceder de forma transaccional a una consulta médica.",
+    "Los adultos mayores necesitan más funcionalidades médicas para justificar el valor de la suscripción mensual.",
+    "La aseguradora necesita reportes de uso más frecuentes para validar el contrato."
+  ],
+  correctIndex:1,
+  errorType:"Confundir una fricción de usabilidad (síntoma superficial) con la necesidad latente de fondo (motivación).",
+  feedback:{
+    correct:{
+      why:"Los tres canales de mayor uso (recordatorios, mensajería con el gestor) comparten un componente emocional o de bajo esfuerzo/alta cercanía, mientras el canal de menor uso (videoconsulta) es el más transaccional, formal y de mayor esfuerzo.",
+      concept:"Motivo vs. Motivación (el iceberg): el motivo articulado (\"acceso a citas médicas\") es la punta visible; la motivación real —tranquilidad, compañía, sentirse acompañado— opera bajo la superficie.",
+      evidence:"60% de los mensajes al gestor de bienestar no son médicos; la cita \"me hace sentir que alguien se acuerda de mí\" es evidencia directa de una necesidad emocional/social no articulada en la encuesta original.",
+      application:"En tu sector, pregúntate qué canal de menor fricción concentra el uso real y qué necesidad emocional o social podría estar resolviendo, más allá de la función que \"vendes\"."
+    },
+    incorrect:{
+      why:"Una mejora de usabilidad (letra más grande) o más funciones médicas atienden síntomas de superficie, pero no explican por qué un canal no-médico (el gestor de bienestar) concentra tanto uso genuino.",
+      correctAnswer:"La opción correcta es la que identifica el acompañamiento y la reducción de ansiedad como necesidad latente, sustentada en el patrón de uso y en las citas textuales del caso.",
+      consider:"Antes de proponer una mejora, revisa qué canal de bajo esfuerzo concentra uso espontáneo: suele señalar la motivación real, distinta del motivo declarado.",
+      concept:"Necesidades latentes: lo que el usuario vive y hace, no solo lo que dice necesitar."
+    }
+  }
+},
+{
+  id:4, format:"Priorización", concept:"decision",
+  conceptLabel:"Jerarquía de prioridades (mapa de empatía)",
+  context:"El Mapa de Empatía actualizado clasifica los dolores según su urgencia: los que detendrían la agenda ejecutiva de la familia hoy mismo, los de prioridad media, y las necesidades latentes de fondo.",
+  challenge:"Cuatro dolores conviven en el caso Vitalis. Debes identificar cuál ocuparía el primer lugar en la \"agenda ejecutiva\" de una familia usuaria: el que, de no resolverse, detendría todo lo demás.",
+  prompt:"¿Cuál de los siguientes dolores es más urgente en la agenda ejecutiva de la familia (el que detendría todo lo demás si no se resuelve)?",
+  options:[
+    "Que la letra de la aplicación sea pequeña.",
+    "Que la familia se entere de inmediato si algo grave le llega a pasar al adulto mayor.",
+    "Que la pulsera tenga mejor duración de batería.",
+    "Que haya más médicos generales disponibles en el directorio."
+  ],
+  correctIndex:1,
+  errorType:"Tratar todos los dolores del caso como si tuvieran la misma urgencia, sin jerarquizarlos.",
+  feedback:{
+    correct:{
+      why:"La cita \"lo que más miedo me da... es enterarme tarde\" señala directamente el dolor de mayor urgencia: uno que, de materializarse, anula cualquier otro beneficio del producto.",
+      concept:"Jerarquía de prioridades: agenda ejecutiva (urgente, detiene todo) vs. prioridad media vs. necesidad latente de fondo.",
+      evidence:"La hija cuidadora lo formula explícitamente como su mayor temor, por encima de la comodidad o la funcionalidad del producto.",
+      application:"En cualquier análisis de necesidades, identifica primero el dolor que un usuario no toleraría bajo ninguna circunstancia: ahí está el piso no negociable de tu propuesta de valor."
+    },
+    incorrect:{
+      why:"Los otros dolores son reales, pero son de prioridad media (usabilidad, hardware, oferta de servicios) y no anularían la confianza en el producto si no se resuelven de inmediato.",
+      correctAnswer:"La opción correcta es enterarse a tiempo si algo grave le pasa al adulto mayor: es el dolor que detendría la agenda ejecutiva de la familia.",
+      consider:"Distingue entre una fricción incómoda (prioridad media) y un temor que, de materializarse, haría que la familia abandone el producto de inmediato.",
+      concept:"Jerarquía de prioridades del Mapa de Empatía."
+    }
+  }
+},
+{
+  id:5, format:"Análisis de causas", concept:"diagnostico",
+  conceptLabel:"Árbol de problema sistémico (raíces, tronco, ramas)",
+  context:"La \"Arquitectura del Dolor\" distingue ramas (consecuencias visibles), tronco (el problema central) y raíces (causas estructurales, invisibles para el propio usuario).",
+  challenge:"El equipo de producto necesita identificar una causa raíz real del bajo uso de videoconsultas, no solo sus consecuencias visibles.",
+  prompt:"¿Cuál de las siguientes es una CAUSA RAÍZ (no una consecuencia visible) del bajo uso de videoconsultas?",
+  options:[
+    "Solo el 12% de los usuarios usa videoconsultas al mes.",
+    "El diseño del producto asume que el adulto mayor debe iniciar la interacción, cuando su comportamiento y valores (no ser una carga, preferir ser buscado) indican justo lo contrario.",
+    "La calificación en la tienda de aplicaciones es de 3.2 sobre 5.",
+    "La sincronización de la pulsera cae de 31% a 9% en el segundo mes."
+  ],
+  correctIndex:1,
+  errorType:"Ubicar una consecuencia visible (una rama del árbol) en el nivel de causa raíz.",
+  feedback:{
+    correct:{
+      why:"Esta afirmación explica un supuesto de diseño estructural —quién debe iniciar la interacción— que choca con un valor y un patrón de comportamiento consistente en todo el caso.",
+      concept:"Árbol de problema sistémico: las raíces son causas estructurales, a menudo invisibles para el propio usuario, que generan varias consecuencias visibles a la vez.",
+      evidence:"El patrón se repite en distintas fuentes: shadowing (llaman a los hijos para casi todo), la mayor satisfacción cuando el geriatra llama de forma proactiva, y la cita \"no quiero molestar a mis hijos\".",
+      application:"Cuando encuentres un mismo patrón repetido en varias fuentes de evidencia (observación, entrevistas, analítica), es señal de que estás cerca de una causa raíz, no de un síntoma aislado."
+    },
+    incorrect:{
+      why:"Las cifras de uso, la calificación en la tienda y la caída de sincronización son consecuencias visibles (ramas): observables, pero no explican por qué ocurren.",
+      correctAnswer:"La causa raíz es el desajuste entre el diseño del producto (exige que el adulto mayor inicie la interacción) y su patrón real de comportamiento y valores.",
+      consider:"Pregúntate si la afirmación describe algo que se observa (rama) o algo estructural que explica varias observaciones a la vez (raíz).",
+      concept:"Árbol de problema sistémico: ramas, tronco y raíces."
+    }
+  }
+},
+{
+  id:6, format:"Diferenciación problema / necesidad", concept:"diagnostico",
+  conceptLabel:"Falacia de la solución prematura",
+  context:"En una reunión de producto, alguien propone: \"Necesitamos una interfaz más simple, con botones más grandes, cuanto antes.\"",
+  challenge:"El equipo debe decidir si esa propuesta atiende la necesidad estratégica de fondo o si es una solución prematura que se enamora de una funcionalidad antes de validar la causa raíz.",
+  prompt:"Esa propuesta ¿es la necesidad estratégica central de Vitalis, o una solución prematura sobre un síntoma de usabilidad?",
+  options:[
+    "Es la necesidad estratégica central: resolver esto resolvería la baja adopción.",
+    "Es una solución prematura: atiende un síntoma de usabilidad real, pero no la necesidad estratégica de fondo (acompañamiento, tranquilidad y dignidad).",
+    "Ambas cosas son exactamente lo mismo.",
+    "No hay forma de saberlo sin rediseñar primero la interfaz."
+  ],
+  correctIndex:1,
+  errorType:"Enamorarse de una solución (una interfaz más simple) antes de validar la causa raíz del problema.",
+  feedback:{
+    correct:{
+      why:"Simplificar botones puede aliviar una fricción real, pero el caso muestra que incluso con una interfaz perfecta, el patrón de fondo (preferir ser buscado, no buscar; necesitar tranquilidad más que acceso transaccional) seguiría sin resolverse.",
+      concept:"La falacia de la solución prematura: el estándar de posgrado invierte tiempo desproporcionado en validar la causa raíz antes de comprometerse con una solución.",
+      evidence:"El patrón de \"ser buscado, no buscar\" y la alta satisfacción con las llamadas proactivas del geriatra se mantendrían sin cambios aunque la interfaz mejorara.",
+      application:"Antes de aprobar una mejora de producto, pregunta: \"¿esto resuelve la causa raíz o solo hace más cómodo un síntoma?\"."
+    },
+    incorrect:{
+      why:"Confundir una mejora de usabilidad con la necesidad estratégica central es exactamente el error que describe \"enamorarse de la solución\" en lugar de \"enamorarse del problema\".",
+      correctAnswer:"Es una solución prematura sobre un síntoma de usabilidad; la necesidad estratégica de fondo es de acompañamiento y tranquilidad.",
+      consider:"Antes de invertir en una solución, valida que ataque la causa raíz identificada en el árbol de problema, no solo una fricción visible.",
+      concept:"Falacia de la solución prematura: investigación → causa raíz → solución (no al revés)."
+    }
+  }
+},
+{
+  id:7, format:"Análisis (Jobs-to-be-Done)", concept:"oportunidad",
+  conceptLabel:"Matriz de contratación (JTBD): trabajo funcional, emocional y social",
+  context:"El \"gestor de bienestar\" —diseñado como soporte técnico secundario— concentra 47% de uso semanal, y 60% de esos mensajes no son consultas médicas.",
+  challenge:"Usando la Matriz de Contratación (Jobs-to-be-Done), el equipo debe identificar qué tipo de \"trabajo\" está resolviendo realmente esta función para las familias.",
+  prompt:"¿Qué tipo de trabajo (\"job\") está cumpliendo principalmente el canal del gestor de bienestar?",
+  options:[
+    "Trabajo funcional: resolver una tarea médica concreta.",
+    "Trabajo emocional y social: sentirse acompañado y que alguien se acuerde de uno.",
+    "Trabajo técnico de soporte de la aplicación.",
+    "Ninguno en particular: es un canal secundario sin relevancia estratégica."
+  ],
+  correctIndex:1,
+  errorType:"Ignorar el trabajo emocional y social que un producto resuelve, centrándose solo en su función técnica declarada.",
+  feedback:{
+    correct:{
+      why:"Los consumidores no \"contratan\" solo funciones: contratan soluciones completas. Aquí, la mayoría de las conversaciones no buscan resolver una tarea médica, sino cubrir un trabajo emocional (sentirse acompañado) y social (pertenencia, ser recordado).",
+      concept:"Jobs-to-be-Done — Matriz de Contratación: trabajo funcional, trabajo emocional, trabajo social; la propuesta de valor de mayor impacto suele estar en la intersección de los tres.",
+      evidence:"60% de mensajes no médicos y la cita \"me hace sentir que alguien se acuerda de mí\" son evidencia directa de un trabajo emocional/social predominante.",
+      application:"Antes de asumir que un canal \"secundario\" no importa, analiza qué trabajo (funcional, emocional o social) está cumpliendo realmente para tus usuarios; puede ser tu verdadera ventaja competitiva."
+    },
+    incorrect:{
+      why:"Reducir este canal a lo técnico o a lo médico ignora que la mayoría de la conversación real cumple una función emocional y social, no funcional.",
+      correctAnswer:"El gestor de bienestar está cumpliendo, sobre todo, un trabajo emocional y social: compañía, atención y sentido de ser recordado.",
+      consider:"Cuando un canal \"no planeado\" concentra un uso creciente, pregúntate qué trabajo humano —más allá del funcional— está resolviendo.",
+      concept:"Jobs-to-be-Done: los consumidores contratan soluciones, no funciones aisladas."
+    }
+  }
+},
+{
+  id:8, format:"Toma de decisiones estratégicas", concept:"decision",
+  conceptLabel:"Ecosistema de influencias y argumentación estratégica",
+  context:"La aseguradora aliada mide el éxito del contrato exclusivamente en \"consultas médicas completadas\". El motor real de satisfacción, según la evidencia recogida, es el acompañamiento del gestor de bienestar —un canal que la aseguradora no valora en su métrica.",
+  challenge:"El equipo directivo de Vitalis debe decidir cómo responder a esta tensión entre la métrica del socio comercial y la evidencia de dónde está el valor real para las familias.",
+  prompt:"¿Qué decisión estratégica debería tomar el equipo de Vitalis? Elige la mejor alternativa y explica tu razonamiento en el campo de abajo (50-150 palabras).",
+  options:[
+    "Eliminar el gestor de bienestar y enfocar todos los recursos en aumentar las videoconsultas médicas, alineándose con la métrica de la aseguradora.",
+    "Mantener todo exactamente igual, para no poner en riesgo el contrato con la aseguradora.",
+    "Rediseñar la propuesta de valor para posicionar el acompañamiento humano como el diferenciador central, y renegociar con la aseguradora nuevas métricas de éxito (por ejemplo, bienestar percibido o reducción de ansiedad del cuidador) respaldadas por la evidencia del caso.",
+    "Subir el precio de la suscripción para financiar más personal médico."
+  ],
+  correctIndex:2,
+  errorType:"Subordinar la evidencia sobre las necesidades reales de los usuarios a la métrica de un solo actor del ecosistema (el socio comercial), sin argumentar con datos frente a él.",
+  justification:true,
+  modelReasoning:"El Mapa de Empatía actualizado exige analizar el \"ecosistema de influencias\": quién decide, quién paga y quién más condiciona la decisión. Aquí, la aseguradora es un actor poderoso pero no el único, y su métrica actual no captura el valor real observado en el comportamiento de las familias. La mejor decisión estratégica no es obedecer ciegamente ni ignorar al socio: es usar la evidencia recogida (analítica, entrevistas, shadowing, citas textuales) para argumentar un cambio de métricas que reconozca el verdadero motor de valor. Eliminar el gestor de bienestar destruiría lo que genera más retención; no hacer nada posterga una decisión que los inversionistas exigirán de todas formas antes de la próxima ronda.",
+  feedback:{
+    correct:{
+      why:"Esta alternativa reconoce la evidencia (el acompañamiento genera el valor real) sin ignorar la relación comercial: propone argumentar el cambio con datos, no imponerlo ni evitarlo.",
+      concept:"Ecosistema de influencias + argumentación estratégica basada en evidencia: las decisiones de innovación deben sostenerse con datos frente a todos los actores relevantes, no solo frente al usuario final.",
+      evidence:"El patrón de uso (85% recordatorios, 47% gestor de bienestar vs. 12% videoconsultas) y las citas textuales son la base para argumentar un cambio de métricas ante la aseguradora.",
+      application:"Cuando la métrica de un socio comercial no refleje el valor real que observas, no la ignores ni la obedezcas sin más: constrúyele un argumento basado en evidencia para renegociarla."
+    },
+    incorrect:{
+      why:"Eliminar el canal de mayor valor percibido, no cambiar nada, o subir precios sin resolver la causa raíz, ignoran la evidencia recogida a lo largo del caso.",
+      correctAnswer:"La alternativa más sólida es rediseñar la propuesta de valor alrededor del acompañamiento humano y renegociar las métricas del contrato con evidencia.",
+      consider:"Antes de decidir, identifica todos los actores del ecosistema de influencia (usuario, pagador, socio comercial, inversionistas) y qué evidencia tienes para argumentar frente a cada uno.",
+      concept:"Ecosistema de influencias del Mapa de Empatía; toma de decisiones estratégicas basada en evidencia."
+    }
+  }
+},
+{
+  id:9, format:"Formulación de hipótesis (POV)", concept:"oportunidad",
+  conceptLabel:"Design Thinking — Definir: enunciado Usuario / Necesidad / Insight",
+  context:"En la fase \"Definir\" del Design Thinking, un buen enunciado de punto de vista (POV) sigue el formato: \"[Usuario] necesita [necesidad] porque [insight]\".",
+  challenge:"El equipo de Vitalis debe formular un POV que sintetice, de forma específica y sustentada en evidencia, la verdadera necesidad detrás del caso.",
+  prompt:"¿Cuál de los siguientes enunciados POV está mejor formulado y mejor sustentado por la evidencia del caso?",
+  options:[
+    "\"Los adultos mayores necesitan una app más fácil de usar porque son mayores.\"",
+    "\"Los hijos cuidadores necesitan sentir tranquilidad constante sobre el bienestar de sus padres, porque el miedo no es al evento médico en sí, sino a enterarse tarde.\"",
+    "\"Vitalis necesita más usuarios activos porque así sube la valoración de la startup.\"",
+    "\"La aseguradora necesita más consultas completadas porque así renueva el contrato.\""
+  ],
+  correctIndex:1,
+  errorType:"Formular un insight genérico, edadista o centrado en la empresa en lugar de en una necesidad de usuario sustentada en evidencia.",
+  feedback:{
+    correct:{
+      why:"Es específico (identifica un usuario concreto: el hijo cuidador), no genérico ni edadista, y el insight está directamente respaldado por una cita textual del caso.",
+      concept:"Design Thinking — Definir: la síntesis en un POV es la brújula estratégica que guía la fase de ideación; debe basarse en investigación real, no en supuestos.",
+      evidence:"La cita \"lo que más miedo me da... es enterarme tarde\" sustenta directamente el insight del enunciado.",
+      application:"Al formular un POV en tu propio contexto profesional, evita generalidades (\"los usuarios quieren algo más fácil\") y ánclalo en una cita o dato específico de tu investigación."
+    },
+    incorrect:{
+      why:"Un insight genérico (\"porque son mayores\") no es accionable ni específico; los enunciados centrados en las métricas de la empresa o del socio comercial no son un POV de usuario.",
+      correctAnswer:"El enunciado correcto es el centrado en el hijo cuidador y el miedo a \"enterarse tarde\", sustentado en una cita textual del caso.",
+      consider:"Un buen POV nombra a un usuario específico, una necesidad concreta y un insight basado en evidencia real, no en supuestos genéricos.",
+      concept:"Formato POV: [Usuario] necesita [necesidad] porque [insight]."
+    }
+  }
+},
+{
+  id:10, format:"Toma de decisiones estratégicas", concept:"decision",
+  conceptLabel:"Priorización de recursos bajo restricciones",
+  context:"Vitalis tiene un runway de 8 meses, un equipo de 7 personas y presupuesto limitado para rediseños grandes.",
+  challenge:"Con recursos escasos, el equipo debe decidir dónde invertir primero, priorizando lo que el análisis de empatía estratégica ha revelado hasta ahora.",
+  prompt:"¿Cuál de las siguientes iniciativas debería priorizar Vitalis con sus recursos limitados?",
+  options:[
+    "Invertir en marketing digital para aumentar las descargas.",
+    "Ampliar el equipo de gestores de bienestar y rediseñar el producto para que el contacto proactivo (\"ser buscado\", no \"tener que buscar\") sea la experiencia central, apoyada en llamadas y mensajes programados.",
+    "Renovar el hardware de la pulsera con mejor batería como prioridad número uno.",
+    "Bajar el precio de la suscripción para intentar aumentar la retención."
+  ],
+  correctIndex:1,
+  errorType:"Priorizar palancas de crecimiento o de precio antes de resolver la causa raíz identificada en el análisis de necesidades.",
+  feedback:{
+    correct:{
+      why:"Esta opción ataca directamente la causa raíz identificada (el producto exige que el usuario inicie la interacción, cuando su comportamiento indica lo contrario) y capitaliza el canal que ya demuestra más valor real (el gestor de bienestar).",
+      concept:"Toma de decisiones estratégicas bajo restricciones: priorizar la iniciativa que resuelve la causa raíz validada, no la que parece más obvia o más barata a corto plazo.",
+      evidence:"El patrón de mayor satisfacción con llamadas proactivas del geriatra y el alto uso del gestor de bienestar sustentan esta prioridad.",
+      application:"Ante recursos limitados, prioriza la iniciativa que ataca la causa raíz validada por evidencia, no la que es más fácil de ejecutar o la que atiende solo un síntoma."
+    },
+    incorrect:{
+      why:"Aumentar descargas, mejorar el hardware o bajar el precio no resuelven la causa raíz (el desajuste entre el diseño del producto y el comportamiento real de los usuarios); en un contexto de runway corto, sería gastar recursos escasos en lo que no mueve la aguja.",
+      correctAnswer:"La prioridad correcta es rediseñar la experiencia hacia el contacto proactivo, apalancando el canal que ya demuestra valor real.",
+      consider:"Con recursos limitados, cada inversión debe conectarse directamente con la causa raíz validada, no con la solución más visible o más barata.",
+      concept:"Toma de decisiones estratégicas bajo restricciones de tiempo y presupuesto."
+    }
+  }
+},
+{
+  id:11, format:"Análisis de riesgos", concept:"empatia",
+  conceptLabel:"Riesgos de confundir preferencia con necesidad",
+  context:"Vitalis podría seguir optimizando su producto según la preferencia explícita mayoritaria (\"acceso más fácil a citas médicas\") sin contrastarla con el comportamiento observado.",
+  challenge:"El equipo debe anticipar qué riesgo de negocio implica ignorar la brecha entre lo que los usuarios dicen y lo que hacen.",
+  prompt:"¿Qué riesgo enfrentaría Vitalis si continúa optimizando el producto solo según la preferencia explícita mayoritaria, sin contrastarla con el comportamiento real?",
+  options:[
+    "Ningún riesgo relevante: las encuestas siempre reflejan con precisión la necesidad del mercado.",
+    "Sobre-invertir en funcionalidad médica transaccional que el usuario dice querer pero no usa, mientras el verdadero motor de valor (el acompañamiento humano) queda desatendido y termina siendo copiado por un competidor.",
+    "El único riesgo es de imagen de marca frente a la prensa.",
+    "El riesgo se limita a que la aseguradora se moleste con el equipo."
+  ],
+  correctIndex:1,
+  errorType:"Subestimar el riesgo competitivo y de negocio de optimizar por una preferencia declarada que no coincide con el comportamiento real.",
+  feedback:{
+    correct:{
+      why:"Confundir preferencia con necesidad lleva a invertir recursos escasos donde no hay tracción real, mientras el verdadero diferenciador (el acompañamiento) queda sin protección estratégica y puede ser replicado por otros.",
+      concept:"Riesgos de confundir una preferencia declarada con una necesidad validada: mala asignación de recursos y pérdida de la ventaja competitiva real.",
+      evidence:"El patrón de uso del caso muestra que el valor genuino está en el gestor de bienestar, no en la videoconsulta, que es la función en la que el equipo pensaba invertir más.",
+      application:"Antes de duplicar la inversión en la función \"más pedida\", verifica si es también la más usada; si no coinciden, el riesgo de negocio está en la función que sí genera tracción y que aún no proteges."
+    },
+    incorrect:{
+      why:"El riesgo de confundir preferencia con necesidad no se limita a la imagen de marca o a la relación con un solo socio: es un riesgo de fondo sobre dónde se asignan los recursos escasos de la compañía.",
+      correctAnswer:"El riesgo central es sobre-invertir en lo que se dice y no se usa, dejando desprotegido el verdadero motor de valor.",
+      consider:"Pregúntate qué pasaría si un competidor identificara antes que tú el verdadero motor de valor (el acompañamiento) mientras inviertes en lo que el mercado solo \"dice\" preferir.",
+      concept:"Riesgos estratégicos de confundir preferencia con necesidad."
+    }
+  }
+},
+{
+  id:12, format:"Síntesis y argumentación final", concept:"oportunidad",
+  conceptLabel:"Identificación de oportunidades de innovación",
+  context:"Has analizado el caso Vitalis desde el diagnóstico, la empatía estratégica, el ecosistema de influencias y la Matriz de Contratación (JTBD).",
+  challenge:"Formula tu propia hipótesis final: ¿cuál es la oportunidad de innovación más valiosa que Vitalis debería perseguir en los próximos 6 meses?",
+  prompt:"Elige la mejor opción y justifica tu elección en el campo de abajo (50-150 palabras), integrando al menos dos conceptos de la Unidad 2.",
+  options:[
+    "Construir un \"modelo de acompañamiento proactivo\": el equipo humano contacta con regularidad a los adultos mayores y mantiene informados automáticamente a los cuidadores, redefiniendo el producto de \"telemedicina\" a \"tranquilidad y compañía respaldada por salud\".",
+    "Reemplazar al gestor de bienestar por un chatbot de inteligencia artificial para reducir costos operativos.",
+    "Firmar una alianza exclusiva con una sola EPS para asegurar ingresos recurrentes.",
+    "Rediseñar visualmente la aplicación con colores más vivos para atraer más descargas."
+  ],
+  correctIndex:0,
+  errorType:"Proponer una solución que optimiza costos o estética sin partir de la necesidad latente y la causa raíz validadas por la evidencia del caso.",
+  justification:true,
+  modelReasoning:"La oportunidad mejor sustentada integra varios hallazgos del caso: la causa raíz (el producto exige iniciativa del adulto mayor cuando su comportamiento indica que prefiere ser buscado), la necesidad latente (tranquilidad y acompañamiento, más que acceso transaccional), el trabajo JTBD predominante (emocional y social) y el ecosistema de influencias (el hijo cuidador como pagador y decisor real). Redefinir el producto como \"tranquilidad y compañía respaldada por salud\" convierte el canal de mayor tracción orgánica (el gestor de bienestar) en el núcleo de la propuesta de valor, en vez de tratarlo como un costo a eliminar. Reemplazarlo por un chatbot resolvería un problema de costos, pero destruiría exactamente el componente humano que genera el valor emocional observado.",
+  feedback:{
+    correct:{
+      why:"Esta opción convierte en núcleo estratégico lo que la evidencia del caso —comportamiento, citas, patrones de uso— señala consistentemente como el verdadero motor de valor.",
+      concept:"Síntesis de la Unidad 2: empatía estratégica, JTBD, ecosistema de influencias y causa raíz convergen en una misma oportunidad de innovación.",
+      evidence:"Alto uso del gestor de bienestar (47%, 60% no médico), mayor satisfacción con contacto proactivo del geriatra, y la cita sobre \"enterarme tarde\" como el miedo central del cuidador.",
+      application:"Una oportunidad de innovación sólida no nace de una sola fuente de datos: nace de triangular comportamiento, discurso, actores y restricciones del negocio, como hiciste en este caso."
+    },
+    incorrect:{
+      why:"Automatizar el canal humano, atarse a un solo canal comercial o invertir solo en estética resuelve problemas secundarios (costo, ingresos, apariencia) pero no la causa raíz ni la necesidad latente validadas por la evidencia.",
+      correctAnswer:"La oportunidad mejor sustentada es construir un modelo de acompañamiento proactivo que ponga el componente humano en el centro de la propuesta de valor.",
+      consider:"Antes de proponer una solución final, revisa que integre el diagnóstico (causa raíz), la empatía estratégica (necesidad latente) y el ecosistema de actores del caso.",
+      concept:"Identificación de oportunidades de innovación a partir de necesidades validadas."
+    }
+  }
+}
+];
+
+const CONCEPT_CLUSTERS = {
+  diagnostico:{label:"Diagnóstico y causa raíz", desc:"Diagnóstico invertido, árbol de problema sistémico y la falacia de la solución prematura."},
+  empatia:{label:"Empatía estratégica y necesidades latentes", desc:"Diferencia entre preferencias declaradas y necesidades reales; riesgos de confundirlas."},
+  oportunidad:{label:"JTBD y oportunidades de innovación", desc:"Matriz de contratación, formulación de hipótesis (POV) e identificación de oportunidades."},
+  decision:{label:"Decisión estratégica y ecosistema", desc:"Jerarquía de prioridades, ecosistema de influencias y toma de decisiones bajo restricciones."}
+};
+
+const LEVELS = [
+  {min:90, max:100, name:"Arquitecto de Valor", desc:"Excelente capacidad para comprender necesidades, identificar oportunidades y tomar decisiones estratégicas con evidencia."},
+  {min:80, max:89, name:"Explorador de Oportunidades", desc:"Buen dominio de la empatía estratégica y capacidad para relacionar necesidades con oportunidades de innovación."},
+  {min:70, max:79, name:"Analista Emprendedor", desc:"Comprendes los conceptos principales de la Unidad 2, pero necesitas profundizar en el análisis de causa raíz y evidencia."},
+  {min:0, max:69, name:"Descubridor en Construcción", desc:"Necesitas fortalecer la identificación de necesidades y el análisis desde la perspectiva real del usuario."}
+];
+
+const BADGES = [
+  {id:"detective", name:"Detective de Necesidades", desc:"Diagnóstico y causa raíz", icon:"◎", questions:[0,4,5]},
+  {id:"pensador", name:"Pensador Estratégico", desc:"Decisión y ecosistema", icon:"▲", questions:[3,7,9]},
+  {id:"explorador", name:"Explorador de Oportunidades", desc:"JTBD y oportunidades", icon:"◇", questions:[6,8,11]},
+  {id:"arquitecto", name:"Arquitecto de Valor", desc:"Puntaje ≥ 90/100", icon:"★", scoreMin:90}
+];
+
+const NEXT_CHALLENGE = [
+  {min:90, text:"Lleva tu hipótesis de necesidad latente a una conversación real con un usuario o cliente de tu sector: valida o refuta tu interpretación en menos de 20 minutos, sin proponer ninguna solución."},
+  {min:80, text:"Antes de tu próxima decisión de producto, servicio o proyecto, aplica el \"Diagnóstico Invertido\" (qué / cómo / por qué) a un problema real de tu equipo, por escrito."},
+  {min:70, text:"Practica formular un enunciado POV completo (Usuario / Necesidad / Insight) para un problema de tu industria y contrástalo con un colega antes de proponer soluciones."},
+  {min:0, text:"Vuelve a las \"Voces de los usuarios\" del caso Vitalis y, antes de repetir el ejercicio, escribe por tu cuenta tres contradicciones entre lo que dicen y lo que hacen."}
+];
+
+const DEBATE = [
+  {q:"¿Una necesidad existe porque el usuario la expresa o porque podemos demostrarla mediante la observación de su comportamiento?",
+   frame:"Piensa en el caso Vitalis: la encuesta y el comportamiento apuntaban en direcciones distintas. ¿Cuál debería pesar más al decidir, y bajo qué condiciones cambiarías de posición?"},
+  {q:"¿Hasta qué punto un emprendedor puede identificar una necesidad que el propio usuario todavía no reconoce?",
+   frame:"Considera la diferencia entre motivo y motivación (el iceberg). ¿Dónde está el límite entre interpretar con evidencia y proyectar tus propios supuestos sobre el usuario?"},
+  {q:"¿Es posible desarrollar empatía estratégica sin haber vivido directamente la realidad del usuario?",
+   frame:"El caso incluye shadowing, entrevistas y datos secundarios como formas de acercarse a una realidad que el equipo fundador no vive en carne propia. ¿Alcanza con eso?"},
+  {q:"¿Qué riesgos enfrenta una empresa cuando confunde una preferencia con una necesidad?",
+   frame:"Piensa más allá de Vitalis: en tu propia industria, ¿qué ejemplo conoces de una organización que optimizó por lo que el cliente decía en lugar de lo que hacía?"},
+  {q:"¿La innovación debe responder a necesidades existentes o también puede crear nuevas formas de generar valor?",
+   frame:"El gestor de bienestar de Vitalis nació como soporte secundario, no como respuesta a una necesidad articulada. ¿Qué dice esto sobre el rol de la exploración frente a la validación?"}
+];
+
+/* =====================================================================
+   STATE
+===================================================================== */
+const state = {
+  screen:"welcome",
+  caseTab:"contexto",
+  qIndex:0,
+  answers:[],          // {selected, correct, justification}
+  submitted:false,
+  initialHypothesis:"",
+  appData:{sector:SECTORS[0], f1:"",f2:"",f3:"",f4:"",f5:"",f6:"",f7:"",f8:"",f9:"",final:""},
+  appGenerated:false
+};
+QUESTIONS.forEach(()=>state.answers.push({selected:null, confirmed:false, justification:""}));
+
+function currentScore(){
+  const correct = state.answers.filter(a=>a.confirmed && a.selected!==null && QUESTIONS[state.answers.indexOf(a)]).filter((a,idx)=> a.confirmed && QUESTIONS[state.answers.indexOf(a)].correctIndex===a.selected).length;
+  return correct;
+}
+function correctCount(){
+  let c=0;
+  state.answers.forEach((a,i)=>{ if(a.confirmed && a.selected===QUESTIONS[i].correctIndex) c++; });
+  return c;
+}
+function answeredCount(){ return state.answers.filter(a=>a.confirmed).length; }
+
+/* =====================================================================
+   RENDER ENGINE
+===================================================================== */
+function go(screen){ state.screen=screen; window.scrollTo({top:0,behavior:"smooth"}); render(); }
+
+function stepIndexFor(screen){
+  return {welcome:0, before:1, kase:2, questions:3, results:4, debate:5, application:6}[screen] ?? 0;
+}
+
+function topbar(){
+  const showScore = state.screen!=="welcome";
+  return `
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="course">${COURSE.title}</span>
+        <span class="unit">${COURSE.unit}</span>
+      </div>
+      ${showScore ? `<div class="score-chip">Progreso: <strong>${answeredCount()}/${QUESTIONS.length}</strong> preguntas</div>` : ""}
+    </div>
+  </div>
+  ${state.screen!=="welcome" ? stepper() : ""}
+  `;
+}
+
+function stepper(){
+  const idx = stepIndexFor(state.screen);
+  return `<div class="stepper-wrap"><div class="stepper">
+    ${STEPS.map((s,i)=>`
+      <div class="step ${i<idx?"done":""} ${i===idx?"active":""}">
+        <span class="dot">${i<idx?"✓":(i+1)}</span><span>${s}</span>
+      </div>
+      ${i<STEPS.length-1?'<span class="step-sep"></span>':''}
+    `).join("")}
+  </div></div>`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  let body = "";
+  if(state.screen==="welcome") body = renderWelcome();
+  else if(state.screen==="before") body = renderBefore();
+  else if(state.screen==="kase") body = renderCase();
+  else if(state.screen==="questions") body = renderQuestions();
+  else if(state.screen==="results") body = renderResults();
+  else if(state.screen==="debate") body = renderDebate();
+  else if(state.screen==="application") body = renderApplication();
+
+  app.innerHTML = `
+    ${topbar()}
+    <main>${body}</main>
+    <footer class="appfoot">${COURSE.title} · ${COURSE.unit}<br>Elaborado por Catalina Olaya Méndez — Docente y especialista en cooperación local e internacional y desarrollo empresarial</footer>
+  `;
+  window.scrollTo(0,0);
+  attachHandlers();
+}
+
+/* ---------- WELCOME ---------- */
+function renderWelcome(){
+  return `
+  <div class="hero screen">
+    <div class="hero-inner">
+      <div class="mark">IE</div>
+      <div class="kicker">Programa de posgrado</div>
+      <h1>${COURSE.title}</h1>
+      <div class="subtitle">${COURSE.unit}</div>
+      <p class="quote">Las grandes oportunidades no siempre están en lo que las personas dicen necesitar, sino en comprender profundamente lo que viven, hacen, sienten y esperan.</p>
+      <button class="btn btn-accent" onclick="go('before')">Iniciar experiencia →</button>
+      <div class="hero-meta">
+        <span class="hero-pill">Caso real de posgrado</span>
+        <span class="hero-pill">12 preguntas de análisis</span>
+        <span class="hero-pill">Debate académico</span>
+        <span class="hero-pill">Aplicación profesional</span>
+      </div>
+      <div class="author-credit">Elaborado por <strong>Catalina Olaya Méndez</strong> — Docente y especialista en cooperación local e internacional y desarrollo empresarial</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- BEFORE START ---------- */
+function renderBefore(){
+  const skills = ["Pensamiento emprendedor","Pensamiento crítico","Capacidad de observación","Análisis de necesidades","Identificación de oportunidades","Toma de decisiones","Argumentación estratégica"];
+  return `
+  <section class="pad container screen">
+    <span class="eyebrow">Antes de comenzar</span>
+    <h2>¿Qué vas a desarrollar?</h2>
+    <p class="lede">Esta experiencia no es un examen: es un ejercicio de descubrimiento. Vas a analizar un caso real de posgrado, tomar decisiones con información incompleta y argumentar tu razonamiento como lo haría un consultor estratégico.</p>
+    <div class="skills-grid">
+      ${skills.map((s,i)=>`<div class="skill-card"><span class="num">${i+1}</span><p>${s}</p></div>`).join("")}
+    </div>
+    <h3 class="center" style="margin-bottom:4px;">La ruta de esta experiencia</h3>
+    <div class="route">
+      ${["Personas","Necesidades","Problemas","Oportunidades","Soluciones","Valor"].map((s,i,arr)=>`
+        <div class="route-step">${s}</div>${i<arr.length-1?'<span class="route-arrow">→</span>':''}
+      `).join("")}
+    </div>
+    <div class="center">
+      <button class="btn btn-primary" onclick="go('kase')">Comenzar caso →</button>
+    </div>
+  </section>`;
+}
+
+/* ---------- CASE ---------- */
+const CASE_TABS = [
+  {id:"contexto", label:"Contexto"},
+  {id:"usuarios", label:"Usuarios y actores"},
+  {id:"datos", label:"Comportamiento y datos"},
+  {id:"voces", label:"Voces de los usuarios"},
+  {id:"restricciones", label:"Restricciones del negocio"},
+  {id:"hipotesis", label:"Tu hipótesis inicial"}
+];
+
+function renderCase(){
+  return `
+  <section class="container screen" style="padding:32px 24px 64px;">
+    <div class="case-head">
+      <span class="tag">Caso central de aprendizaje</span>
+      <h2>${CASE.name}</h2>
+      <p class="sub">${CASE.sector} · ${CASE.place}</p>
+      <div class="case-facts">
+        <div><div class="k">Sector</div><div class="v">Salud digital</div></div>
+        <div><div class="k">Ciudad</div><div class="v">Medellín</div></div>
+        <div><div class="k">Antigüedad</div><div class="v">18 meses</div></div>
+        <div><div class="k">Runway</div><div class="v">8 meses</div></div>
+      </div>
+    </div>
+    <div class="card" style="border-top:none; border-top-left-radius:0; border-top-right-radius:0;">
+      <div class="tabs">
+        ${CASE_TABS.map(t=>`<button class="tab-btn ${state.caseTab===t.id?'active':''}" data-tab="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      <div class="tab-panel">${renderCaseTab()}</div>
+    </div>
+    <div class="case-cta">
+      <button class="btn btn-ghost" onclick="go('before')">← Volver</button>
+      <button class="btn btn-primary" onclick="go('questions')">Iniciar análisis →</button>
+    </div>
+  </section>`;
+}
+
+function renderCaseTab(){
+  const t = state.caseTab;
+  if(t==="contexto"){
+    return `
+      <h4>La organización</h4>
+      <p style="font-size:14.5px; color:var(--gray-800);">${CASE.context}</p>
+      <h4>El problema, tal como lo reporta el equipo directivo</h4>
+      <div class="quote-card"><p class="q" style="font-style:normal;">${CASE.problem}</p></div>
+    `;
+  }
+  if(t==="usuarios"){
+    return `
+      <h4>Actores involucrados</h4>
+      <div class="actor-grid">
+        ${CASE.users.map(u=>`<div class="actor-card"><div class="role">${u.role}</div><p>${u.desc}</p></div>`).join("")}
+      </div>
+    `;
+  }
+  if(t==="datos"){
+    return `
+      <h4>Datos disponibles (analítica y encuestas)</h4>
+      ${CASE.metrics.map(m=>`<div class="data-row"><span class="lbl">${m.lbl}</span><span class="val">${m.val}</span></div>`).join("")}
+      <h4>Comportamientos observados (shadowing y entrevistas)</h4>
+      ${CASE.behaviors.map(b=>`<div class="restriction-item"><span class="ico">—</span><span>${b}</span></div>`).join("")}
+    `;
+  }
+  if(t==="voces"){
+    return `
+      <h4>Citas textuales recogidas en campo</h4>
+      ${CASE.quotes.map(q=>`<div class="quote-card"><p class="q">${q.q}</p><div class="who">${q.who}</div></div>`).join("")}
+    `;
+  }
+  if(t==="restricciones"){
+    return `
+      <h4>Restricciones y fuentes de información</h4>
+      ${CASE.restrictions.map(r=>`<div class="restriction-item"><span class="ico">▸</span><span>${r}</span></div>`).join("")}
+      <div class="warn-box mt-16">La información es intencionalmente incompleta y, en algunos puntos, ambigua: como en cualquier análisis real, tendrás que triangular evidencia y sostener tu propia interpretación.</div>
+    `;
+  }
+  if(t==="hipotesis"){
+    return `
+      <h4>Antes de avanzar: escribe tu hipótesis inicial</h4>
+      <p class="small muted">No hay una única respuesta "correcta" todavía. Esto es un punto de partida que podrás comparar con tu diagnóstico final.</p>
+      <label class="field-label">En una o dos frases: ¿cuál crees que es la verdadera necesidad detrás del caso Vitalis?</label>
+      <textarea id="hyp-input" placeholder="Escribe aquí tu hipótesis inicial...">${state.initialHypothesis}</textarea>
+      <div class="field-hint">Se guardará automáticamente y la verás de nuevo en tu diagnóstico final.</div>
+    `;
+  }
+  return "";
+}
+
+/* ---------- QUESTIONS ---------- */
+function renderQuestions(){
+  const idx = state.qIndex;
+  const q = QUESTIONS[idx];
+  const a = state.answers[idx];
+  const pct = Math.round(((idx)/QUESTIONS.length)*100);
+
+  const isCorrect = a.confirmed && a.selected===q.correctIndex;
+
+  return `
+  <div class="qbar-wrap"><div class="container">
+    <div class="qbar">
+      <span class="lbl">Pregunta ${idx+1} de ${QUESTIONS.length}</span>
+      <span class="fmt">${q.format}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div></div>
+
+  <section class="container-narrow screen" style="padding:36px 24px 64px;">
+    <span class="q-tag">${q.conceptLabel}</span>
+
+    <div class="q-section">
+      <div class="heading">Contexto</div>
+      <div class="body">${q.context}</div>
+    </div>
+    <div class="q-section">
+      <div class="heading">Desafío</div>
+      <div class="body">${q.challenge}</div>
+    </div>
+
+    <div class="q-prompt">${q.prompt}</div>
+
+    <div id="opts-wrap">
+      ${q.options.map((opt,i)=>{
+        let cls="opt";
+        if(a.confirmed){
+          cls += " locked";
+          if(i===q.correctIndex) cls+=" correct-answer";
+          else if(i===a.selected) cls+=" wrong-answer";
+        } else if(a.selected===i){
+          cls+=" selected";
+        }
+        return `<div class="${cls}" data-opt="${i}" onclick="${a.confirmed?'':'selectOpt('+i+')'}">
+          <span class="bullet">${a.confirmed && i===q.correctIndex ? '✓' : (a.confirmed && i===a.selected ? '✕' : '')}</span>
+          <span class="txt">${opt}</span>
+        </div>`;
+      }).join("")}
+    </div>
+
+    ${q.justification ? `
+      <div class="justify-block mt-16">
+        <label class="field-label">¿Por qué tomaste esta decisión? <span class="muted" style="font-weight:400;">(50–150 palabras recomendadas)</span></label>
+        <textarea id="just-input" ${a.confirmed?"disabled":""} placeholder="Explica tu razonamiento, citando evidencia del caso...">${a.justification}</textarea>
+        <div class="wordcount" id="wc">${wordCount(a.justification)} palabras</div>
+      </div>
+    ` : ""}
+
+    <div class="q-actions">
+      ${!a.confirmed ? `<button class="btn btn-primary" id="confirm-btn" ${a.selected===null?"disabled":""} onclick="confirmAnswer()">Confirmar respuesta</button>` : ""}
+    </div>
+
+    ${a.confirmed ? renderFeedback(q, a, isCorrect) : ""}
+
+    ${a.confirmed ? `
+      <div class="q-actions">
+        <button class="btn btn-primary" onclick="nextQuestion()">${idx===QUESTIONS.length-1 ? "Ver resultados →" : "Siguiente pregunta →"}</button>
+      </div>
+    ` : ""}
+  </section>`;
+}
+
+function renderFeedback(q, a, isCorrect){
+  const fb = isCorrect ? q.feedback.correct : q.feedback.incorrect;
+  const panelClass = isCorrect ? "ok" : "bad";
+  const title = isCorrect ? "¡Excelente análisis!" : "Revisa tu análisis";
+  const icon = isCorrect ? "✓" : "!";
+
+  let rows = "";
+  if(isCorrect){
+    rows = `
+      <div class="fb-row"><span class="fb-label">Por qué es correcta</span><span class="fb-text">${fb.why}</span></div>
+      <div class="fb-row"><span class="fb-label">Concepto que estás aplicando</span><span class="fb-text">${fb.concept}</span></div>
+      <div class="fb-row"><span class="fb-label">Evidencia del caso</span><span class="fb-text">${fb.evidence}</span></div>
+      <div class="fb-row"><span class="fb-label">Aplicación profesional</span><span class="fb-text">${fb.application}</span></div>
+    `;
+  } else {
+    rows = `
+      <div class="fb-row"><span class="fb-label">Por qué no es la más adecuada</span><span class="fb-text">${fb.why}</span></div>
+      <div class="fb-row"><span class="fb-label">La alternativa correcta</span><span class="fb-text">${fb.correctAnswer}</span></div>
+      <div class="fb-row"><span class="fb-label">Qué debías considerar</span><span class="fb-text">${fb.consider}</span></div>
+      <div class="fb-row"><span class="fb-label">Concepto evaluado</span><span class="fb-text">${fb.concept}</span></div>
+    `;
+  }
+
+  let compare = "";
+  if(q.justification){
+    compare = `
+      <div class="compare-box">
+        <div class="compare-col"><h5>Tu razonamiento</h5><p>${a.justification && a.justification.trim() ? a.justification : "<em>No escribiste una justificación.</em>"}</p></div>
+        <div class="compare-col"><h5>Perspectiva experta</h5><p>${q.modelReasoning}</p></div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="feedback-panel ${panelClass}">
+      <div class="fb-title"><span class="fb-icon">${icon}</span> ${title}</div>
+      ${rows}
+      ${compare}
+    </div>
+  `;
+}
+
+function wordCount(str){
+  if(!str) return 0;
+  return str.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/* ---------- RESULTS ---------- */
+function renderResults(){
+  const correct = correctCount();
+  const total = QUESTIONS.length;
+  const score = Math.round((correct/total)*100);
+  const level = LEVELS.find(l=>score>=l.min && score<=l.max) || LEVELS[LEVELS.length-1];
+
+  const clusterStats = {};
+  Object.keys(CONCEPT_CLUSTERS).forEach(k=>clusterStats[k]={correct:0,total:0});
+  QUESTIONS.forEach((q,i)=>{
+    clusterStats[q.concept].total++;
+    if(state.answers[i].selected===q.correctIndex) clusterStats[q.concept].correct++;
+  });
+
+  const good = Object.keys(clusterStats).filter(k=>clusterStats[k].total>0 && (clusterStats[k].correct/clusterStats[k].total)>=0.67);
+  const weak = Object.keys(clusterStats).filter(k=>clusterStats[k].total>0 && (clusterStats[k].correct/clusterStats[k].total)<0.67);
+
+  const missedTypes = [...new Set(QUESTIONS.filter((q,i)=>state.answers[i].selected!==q.correctIndex).map(q=>q.errorType))].slice(0,4);
+
+  const earnedBadges = BADGES.map(b=>{
+    let earned=false;
+    if(b.scoreMin!==undefined) earned = score>=b.scoreMin;
+    else earned = b.questions.filter(i=>state.answers[i].selected===QUESTIONS[i].correctIndex).length >= 2;
+    return {...b, earned};
+  });
+
+  const nextChallenge = NEXT_CHALLENGE.find(n=>score>=n.min) || NEXT_CHALLENGE[NEXT_CHALLENGE.length-1];
+
+  const wellDone = good.length ? good.map(k=>CONCEPT_CLUSTERS[k].label).join(", ") : "estás construyendo tu base conceptual — repasa el caso con calma";
+  const toStrengthen = weak.length ? weak.map(k=>CONCEPT_CLUSTERS[k].label).join(", ") : "ningún área crítica: mantén el nivel de rigor en casos futuros";
+
+  return `
+  <section class="container screen" style="padding:36px 24px 64px;">
+    <div class="score-hero">
+      <span class="eyebrow" style="color:var(--terra-light);">Resultado de tu experiencia</span>
+      <div class="score-num">${score}<span>/100</span></div>
+      <div class="level-name">${level.name}</div>
+      <p class="level-desc">${level.desc}</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="n">${correct}</div><div class="l">Respuestas correctas</div></div>
+      <div class="stat-card"><div class="n">${total-correct}</div><div class="l">Por revisar</div></div>
+      <div class="stat-card"><div class="n">${score}%</div><div class="l">Porcentaje de logro</div></div>
+      <div class="stat-card"><div class="n">${total}</div><div class="l">Preguntas analizadas</div></div>
+    </div>
+
+    <div class="card mt-24">
+      <h3>Conceptos por área</h3>
+      <div class="concept-list">
+        ${Object.keys(clusterStats).map(k=>{
+          const s=clusterStats[k]; const ratio=s.correct/s.total; const cls= ratio>=0.67?"good":"weak";
+          return `<div class="concept-item ${cls}"><span class="mark">${ratio>=0.67?"✓":"△"}</span><span><strong>${CONCEPT_CLUSTERS[k].label}</strong> — ${s.correct}/${s.total} · ${CONCEPT_CLUSTERS[k].desc}</span></div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Insignias obtenidas</h3>
+      <div class="badge-grid">
+        ${earnedBadges.map(b=>`
+          <div class="badge ${b.earned?'earned':''}">
+            <div class="bico">${b.icon}</div>
+            <div class="bname">${b.name}</div>
+            <div class="bdesc">${b.desc}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3>Diagnóstico personalizado</h3>
+      <div class="diag-grid">
+        <div class="diag-item"><div class="q">1. ¿Qué hiciste bien?</div><div class="a">Demostraste dominio en: ${wellDone}.</div></div>
+        <div class="diag-item"><div class="q">2. ¿Qué conceptos comprendiste mejor?</div><div class="a">${good.length? CONCEPT_CLUSTERS[good[0]].label + " — " + CONCEPT_CLUSTERS[good[0]].desc : "Aún ningún área supera el umbral de dominio; repasa el caso con las pistas de retroalimentación."}</div></div>
+        <div class="diag-item"><div class="q">3. ¿Qué conceptos necesitas fortalecer?</div><div class="a">${toStrengthen}.</div></div>
+        <div class="diag-item"><div class="q">4. ¿Qué tipo de errores cometiste?</div><div class="a">${missedTypes.length ? missedTypes.map(t=>"• "+t).join("<br>") : "No se detectaron patrones de error relevantes: tu análisis fue consistente."}</div></div>
+        <div class="diag-item"><div class="q">5. ¿Cómo puedes mejorar tu capacidad de identificar necesidades?</div><div class="a">Antes de aceptar una necesidad como válida, contrástala con al menos dos fuentes de evidencia (comportamiento, datos y discurso) y pregúntate si estás describiendo un síntoma, un mecanismo o una causa raíz.</div></div>
+        <div class="diag-item"><div class="q">6. ¿Cómo puedes aplicar este aprendizaje a tu contexto profesional?</div><div class="a">Usa el mismo protocolo con un problema real de tu sector: separa lo que las personas dicen de lo que hacen, identifica al verdadero decisor del ecosistema, y formula tu hipótesis en formato POV antes de proponer soluciones. Podrás practicarlo en la siguiente sección.</div></div>
+      </div>
+    </div>
+
+    ${state.initialHypothesis ? `
+    <div class="card mt-16">
+      <h3>Tu hipótesis inicial vs. la síntesis del caso</h3>
+      <div class="hyp-compare">
+        <div class="compare-col"><h5>Lo que escribiste al iniciar</h5><p>${state.initialHypothesis}</p></div>
+        <div class="compare-col"><h5>Síntesis orientadora (no la única lectura posible)</h5><p>La evidencia converge en que la necesidad explícita —acceso a citas médicas— es real, pero secundaria. La necesidad latente predominante combina tranquilidad para el cuidador (que paga y decide) y acompañamiento/dignidad para el adulto mayor (que prefiere ser buscado, no buscar). El producto que gana no es el que más funciones médicas ofrece, sino el que mejor resuelve ese trabajo emocional y social.</p></div>
+      </div>
+    </div>` : ""}
+
+    <div class="challenge-box">
+      <span class="eyebrow">Tu siguiente desafío</span>
+      <p>${nextChallenge.text}</p>
+    </div>
+
+    <div class="case-cta">
+      <button class="btn btn-ghost" onclick="go('kase')">← Revisar el caso</button>
+      <button class="btn btn-primary" onclick="go('debate')">Ir al debate académico →</button>
+    </div>
+  </section>`;
+}
+
+/* ---------- DEBATE ---------- */
+function renderDebate(){
+  return `
+  <section class="container screen" style="padding:36px 24px 64px;">
+    <span class="eyebrow">Llevemos el caso al debate</span>
+    <h2>Discusión académica</h2>
+    <p class="lede">No hay una respuesta correcta única en esta sección. El objetivo es que sostengas una posición con argumentos y estés dispuesto a que te la refuten — tal como ocurre en la toma de decisiones estratégicas reales.</p>
+
+    ${DEBATE.map((d,i)=>`
+      <div class="debate-card">
+        <div class="dnum">${i+1}</div>
+        <div class="dq">${d.q}</div>
+        <div class="dframe">${d.frame}</div>
+        <label class="field-label">Tu posición (notas personales, opcional)</label>
+        <textarea placeholder="Escribe tu argumento..." data-debate="${i}">${state.debateNotes && state.debateNotes[i] ? state.debateNotes[i] : ""}</textarea>
+      </div>
+    `).join("")}
+
+    <div class="warn-box mt-16">Guarda estas notas como punto de partida para la discusión en clase o en tu grupo de trabajo.</div>
+
+    <div class="case-cta">
+      <button class="btn btn-ghost" onclick="go('results')">← Volver a resultados</button>
+      <button class="btn btn-primary" onclick="go('application')">Llevar el aprendizaje a mi industria →</button>
+    </div>
+  </section>`;
+}
+
+/* ---------- APPLICATION ---------- */
+const APP_FIELDS = [
+  {k:"f1", q:"¿Cuál es el contexto?"},
+  {k:"f2", q:"¿Quién es el usuario?"},
+  {k:"f3", q:"¿Qué problema observas?"},
+  {k:"f4", q:"¿Cuál es la necesidad explícita?"},
+  {k:"f5", q:"¿Cuál podría ser una necesidad latente?"},
+  {k:"f6", q:"¿Qué evidencia tienes?"},
+  {k:"f7", q:"¿Qué información adicional necesitas?"},
+  {k:"f8", q:"¿Qué oportunidad de innovación podría surgir?"},
+  {k:"f9", q:"¿Cómo podría generarse valor?"}
+];
+
+function renderApplication(){
+  return `
+  <section class="container screen" style="padding:36px 24px 64px;">
+    <span class="eyebrow">Conexión con tu experiencia profesional</span>
+    <h2>Lleva el aprendizaje a tu industria</h2>
+    <p class="lede">Identifica una situación real de tu sector y aplica el mismo protocolo de análisis que usaste con el caso Vitalis.</p>
+
+    <div class="card">
+      <label class="field-label">Tu sector</label>
+      <select id="sector-select">
+        ${SECTORS.map(s=>`<option value="${s}" ${state.appData.sector===s?"selected":""}>${s}</option>`).join("")}
+      </select>
+
+      <div class="form-grid mt-24">
+        ${APP_FIELDS.map(f=>`
+          <div class="form-field full">
+            <label class="field-label">${f.q}</label>
+            <textarea data-field="${f.k}" style="min-height:80px;">${state.appData[f.k]}</textarea>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="form-field full mt-16" style="border-top:1px solid var(--gray-200); padding-top:22px;">
+        <label class="field-label" style="font-size:15px; font-family:var(--serif); font-weight:600; text-transform:none; letter-spacing:0;">¿Qué cambiaría en tu propuesta si descubrieras que la necesidad que creías conocer no es realmente la necesidad de tu usuario?</label>
+        <textarea data-field="final" style="min-height:100px;">${state.appData.final}</textarea>
+      </div>
+
+      <div class="case-cta" style="justify-content:flex-start;">
+        <button class="btn btn-accent" onclick="generateSummary()">Generar mi reflexión</button>
+      </div>
+
+      ${state.appGenerated ? `<div class="summary-block" id="summary-block">${buildSummaryText()}</div>
+      <div class="mt-16"><button class="btn btn-ghost btn-sm" onclick="downloadSummary()">Descargar como texto (.txt)</button></div>` : ""}
+    </div>
+
+    <div class="case-cta">
+      <button class="btn btn-ghost" onclick="go('debate')">← Volver al debate</button>
+      <button class="btn btn-primary" onclick="go('welcome')">Finalizar experiencia</button>
+    </div>
+  </section>`;
+}
+
+function buildSummaryText(){
+  const d = state.appData;
+  let lines = [];
+  lines.push(`LLEVA EL APRENDIZAJE A TU INDUSTRIA`);
+  lines.push(`Sector: ${d.sector}`);
+  lines.push("");
+  APP_FIELDS.forEach(f=>{ lines.push(f.q); lines.push(d[f.k] || "(sin respuesta)"); lines.push(""); });
+  lines.push("¿Qué cambiaría en tu propuesta si descubrieras que la necesidad que creías conocer no es realmente la necesidad de tu usuario?");
+  lines.push(d.final || "(sin respuesta)");
+  return lines.join("\n");
+}
+
+function downloadSummary(){
+  const text = buildSummaryText();
+  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "aplicacion-profesional-unidad2.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* =====================================================================
+   EVENT HANDLERS
+===================================================================== */
+function selectOpt(i){
+  state.answers[state.qIndex].selected = i;
+  render();
+}
+
+function confirmAnswer(){
+  const idx = state.qIndex;
+  const q = QUESTIONS[idx];
+  const justEl = document.getElementById("just-input");
+  if(justEl) state.answers[idx].justification = justEl.value;
+  state.answers[idx].confirmed = true;
+  render();
+  setTimeout(()=>{ const fb=document.querySelector(".feedback-panel"); if(fb) fb.scrollIntoView({behavior:"smooth", block:"center"}); },80);
+}
+
+function nextQuestion(){
+  if(state.qIndex < QUESTIONS.length-1){
+    state.qIndex++;
+    render();
+  } else {
+    go("results");
+  }
+}
+
+function attachHandlers(){
+  // Case tabs
+  document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ state.caseTab = btn.getAttribute("data-tab"); render(); });
+  });
+  // Hypothesis field
+  const hyp = document.getElementById("hyp-input");
+  if(hyp) hyp.addEventListener("input", (e)=>{ state.initialHypothesis = e.target.value; });
+
+  // Justification word count live
+  const just = document.getElementById("just-input");
+  if(just){
+    just.addEventListener("input", (e)=>{
+      state.answers[state.qIndex].justification = e.target.value;
+      const wc = document.getElementById("wc");
+      if(wc) wc.textContent = wordCount(e.target.value) + " palabras";
+    });
+  }
+
+  // Debate notes
+  document.querySelectorAll("[data-debate]").forEach(t=>{
+    t.addEventListener("input", (e)=>{
+      if(!state.debateNotes) state.debateNotes = {};
+      state.debateNotes[t.getAttribute("data-debate")] = e.target.value;
+    });
+  });
+
+  // Application fields
+  const sectorSelect = document.getElementById("sector-select");
+  if(sectorSelect) sectorSelect.addEventListener("change", (e)=>{ state.appData.sector = e.target.value; });
+  document.querySelectorAll("[data-field]").forEach(t=>{
+    t.addEventListener("input", (e)=>{ state.appData[t.getAttribute("data-field")] = e.target.value; });
+  });
+}
+
+function generateSummary(){
+  document.querySelectorAll("[data-field]").forEach(t=>{ state.appData[t.getAttribute("data-field")] = t.value; });
+  const sectorSelect = document.getElementById("sector-select");
+  if(sectorSelect) state.appData.sector = sectorSelect.value;
+  state.appGenerated = true;
+  render();
+  setTimeout(()=>{ const sb=document.getElementById("summary-block"); if(sb) sb.scrollIntoView({behavior:"smooth", block:"center"}); },80);
+}
+
+/* Init */
+render();
+</script>
+</body>
+</html>
