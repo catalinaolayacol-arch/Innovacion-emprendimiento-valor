@@ -407,6 +407,113 @@
     .hyp-compare{grid-template-columns:1fr;}
     .hero{padding:64px 20px 72px;}
   }
+
+  /* ================= WELCOME PROFILE FORM ================= */
+  .profile-form{max-width:560px; margin:0 auto 8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:22px 22px 18px; text-align:left;}
+  .profile-form .pf-title{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--terra-light); font-weight:800; margin-bottom:14px;}
+  .profile-form .pf-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;}
+  .profile-form label{display:block; font-size:12.5px; font-weight:700; color:#dfe6f2; margin-bottom:6px;}
+  .profile-form input{width:100%; border:1.5px solid rgba(255,255,255,0.22); background:rgba(255,255,255,0.95); border-radius:10px; padding:11px 13px; font-family:var(--sans); font-size:14.5px; color:var(--navy-900);}
+  .profile-form input:focus{outline:none; border-color:var(--terra);}
+  .profile-form .pf-actions{display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;}
+  .profile-form .pf-hint{font-size:12px; color:#aebad0; text-align:center; margin-top:10px;}
+  .resume-note{font-size:12.5px; color:#dfe6f2; margin-top:10px; text-align:center;}
+  .resume-note button{background:none; border:none; color:var(--terra-light); text-decoration:underline; cursor:pointer; font-size:12.5px; padding:0;}
+  .who-chip{max-width:320px; overflow:hidden; text-overflow:ellipsis;}
+  .topbar-right{display:flex; gap:8px; align-items:center;}
+  .reset-btn{background:transparent; border:1px solid rgba(255,255,255,0.2); color:#dfe6f2; border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer;}
+  .reset-btn:hover{background:rgba(255,255,255,0.1);}
+
+  /* ================= EXECUTIVE DASHBOARD ================= */
+  .dash-head{background:linear-gradient(135deg, var(--navy-950), var(--navy-800)); color:#fff; border-radius:var(--radius); padding:26px 28px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;}
+  .dash-head .eyebrow{color:var(--terra-light); margin-bottom:6px;}
+  .dash-head h2{color:#fff; margin:0 0 4px; font-size:clamp(22px,3vw,30px);}
+  .dash-head .dmeta{display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:#c7d1e3; margin-top:10px;}
+  .dash-head .dmeta strong{color:#fff; display:block; font-size:14.5px;}
+  .dash-head .btn{padding:10px 18px; font-size:13px;}
+  .dash-row{display:grid; gap:16px; margin-top:16px;}
+  .dash-row > *, .area-gauges > *, .kpi-grid > *, .qmap > *, .badge-row > *{min-width:0;}
+  .dash-row.r-hero{grid-template-columns:1.15fr 1fr;}
+  .dash-row.r-2{grid-template-columns:1fr 1fr;}
+  .dash-row.r-3{grid-template-columns:repeat(3,1fr);}
+  .panel{background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow);}
+  .panel h3{font-size:16px; margin:0 0 4px;}
+  .panel .psub{font-size:12.5px; color:var(--gray-600); margin-bottom:12px;}
+  .gauge-wrap{text-align:center;}
+  .gauge-wrap svg{width:100%; max-width:380px; height:auto; display:block; margin:0 auto;}
+  .level-pill{display:inline-block; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff; margin-top:4px;}
+  .level-desc2{font-size:13.6px; color:var(--gray-800); max-width:420px; margin:10px auto 0;}
+  .kpi-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .kpi{border:1px solid var(--gray-200); border-radius:12px; padding:14px 16px; background:var(--paper);}
+  .kpi .kv{font-family:var(--serif); font-size:30px; font-weight:700; line-height:1.1; color:var(--navy-900);}
+  .kpi .kv small{font-size:15px; color:var(--gray-400); font-weight:500;}
+  .kpi .kl{font-size:12px; color:var(--gray-600); margin-top:2px;}
+  .kpi .kbar{height:6px; background:var(--gray-200); border-radius:6px; margin-top:10px; overflow:hidden;}
+  .kpi .kbar span{display:block; height:100%; border-radius:6px;}
+  .area-gauges{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .area-g{border:1px solid var(--gray-200); border-radius:12px; padding:14px 10px 12px; text-align:center; background:var(--white);}
+  .area-g svg{width:100%; max-width:150px; height:auto;}
+  .area-g .an{font-size:12.5px; font-weight:700; color:var(--navy-900); line-height:1.3; min-height:33px;}
+  .status{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin-top:6px;}
+  .status.ok{background:var(--good-bg); color:var(--good);}
+  .status.mid{background:#fbf3e2; color:#946a12;}
+  .status.low{background:var(--bad-bg); color:var(--bad);}
+  .radar-wrap svg{width:100%; max-width:360px; height:auto; display:block; margin:0 auto;}
+  .qmap{display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+  .qcell{border-radius:10px; padding:10px 6px; text-align:center; font-size:11px; line-height:1.25; color:#fff;}
+  .qcell b{display:block; font-family:var(--serif); font-size:18px;}
+  .qcell.ok{background:var(--good);}
+  .qcell.ko{background:var(--bad);}
+  .qlegend{display:flex; gap:16px; font-size:12px; color:var(--gray-600); margin-top:12px; flex-wrap:wrap;}
+  .qlegend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle;}
+  .diag-col{border-radius:12px; padding:16px 18px; height:100%;}
+  .diag-col h4{font-family:var(--sans); font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; margin:0 0 10px;}
+  .diag-col ul{margin:0; padding-left:18px; font-size:13.4px; color:var(--gray-800);}
+  .diag-col li{margin-bottom:7px;}
+  .diag-col.c-good{background:var(--good-bg);} .diag-col.c-good h4{color:var(--good);}
+  .diag-col.c-weak{background:#fbf3e2;} .diag-col.c-weak h4{color:#946a12;}
+  .diag-col.c-err{background:var(--bad-bg);} .diag-col.c-err h4{color:var(--bad);}
+  .plan{display:flex; flex-direction:column; gap:12px; margin-top:4px;}
+  .plan-step{display:grid; grid-template-columns:44px 1fr auto; gap:14px; align-items:start; border:1px solid var(--gray-200); border-radius:12px; padding:14px 16px; background:var(--white);}
+  .plan-step .pn{width:40px; height:40px; border-radius:50%; background:var(--navy-900); color:#fff; font-family:var(--serif); font-weight:700; font-size:18px; display:flex; align-items:center; justify-content:center;}
+  .plan-step .pt{font-weight:700; font-size:14.5px; color:var(--navy-900); margin-bottom:3px;}
+  .plan-step .pd{font-size:13.5px; color:var(--gray-800);}
+  .plan-step .pmeta{text-align:right; white-space:nowrap;}
+  .prio{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px;}
+  .prio.alta{background:var(--bad-bg); color:var(--bad);}
+  .prio.media{background:#fbf3e2; color:#946a12;}
+  .prio.base{background:var(--blue-tint); color:var(--navy-600);}
+  .plazo{display:block; font-size:12px; color:var(--gray-600); margin-top:6px;}
+  .badge-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .dash-foot{font-size:11.5px; color:var(--gray-400); text-align:center; margin-top:18px;}
+
+  @media (max-width:860px){
+    .dash-row.r-hero, .dash-row.r-2, .dash-row.r-3{grid-template-columns:1fr;}
+    .area-gauges{grid-template-columns:1fr 1fr;}
+    .qmap{grid-template-columns:repeat(4,1fr);}
+    .qcell{font-size:10px; padding:8px 2px;}
+    .panel{padding:18px 16px;}
+    .badge-row{grid-template-columns:1fr 1fr;}
+    .plan-step{grid-template-columns:40px 1fr;}
+    .plan-step .pmeta{grid-column:2; text-align:left;}
+    .profile-form .pf-grid{grid-template-columns:1fr;}
+    .who-chip{display:none !important;}
+  }
+
+  @media print{
+    @page{size:A4; margin:12mm;}
+    body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .topbar, .stepper-wrap, footer.appfoot, .no-print, .case-cta{display:none !important;}
+    .panel, .plan-step, .dash-head, .area-g, .diag-col{break-inside:avoid; box-shadow:none;}
+    .dash-row > *, .area-gauges > *, .kpi-grid > *, .qmap > *, .badge-row > *{min-width:0;}
+  .dash-row.r-hero{grid-template-columns:1.15fr 1fr;}
+    .dash-row.r-2{grid-template-columns:1fr 1fr;}
+    .dash-row.r-3{grid-template-columns:repeat(3,1fr);}
+    .area-gauges{grid-template-columns:repeat(4,1fr);}
+    .qmap{grid-template-columns:repeat(6,1fr);}
+    .badge-row{grid-template-columns:repeat(4,1fr);}
+    section.container{max-width:100%; padding:0 !important;}
+  }
 </style>
 </head>
 <body>
@@ -884,9 +991,41 @@ const state = {
   submitted:false,
   initialHypothesis:"",
   appData:{sector:SECTORS[0], f1:"",f2:"",f3:"",f4:"",f5:"",f6:"",f7:"",f8:"",f9:"",final:""},
-  appGenerated:false
+  appGenerated:false,
+  profile:{empresario:"", emprendimiento:""},
+  debateNotes:{},
+  finishedAt:null
 };
 QUESTIONS.forEach(()=>state.answers.push({selected:null, confirmed:false, justification:""}));
+
+/* ---------- Persistencia: el avance no se pierde al recargar ---------- */
+const STORE_KEY = "ie-unidad2-progreso-v1";
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(!saved || !Array.isArray(saved.answers) || saved.answers.length!==QUESTIONS.length) return;
+    Object.keys(state).forEach(k=>{ if(saved[k]!==undefined) state[k]=saved[k]; });
+    state.profile = Object.assign({empresario:"", emprendimiento:""}, saved.profile||{});
+    state.appData = Object.assign({}, state.appData, saved.appData||{});
+  }catch(e){}
+}
+function resetAll(){
+  if(!confirm("¿Seguro que quieres borrar todo tu avance y empezar de nuevo?")) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  location.reload();
+}
+function esc(str){
+  return String(str==null?"":str).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function hasProgress(){
+  return state.answers.some(a=>a.confirmed) || !!state.initialHypothesis;
+}
+loadState();
 
 function currentScore(){
   const correct = state.answers.filter(a=>a.confirmed && a.selected!==null && QUESTIONS[state.answers.indexOf(a)]).filter((a,idx)=> a.confirmed && QUESTIONS[state.answers.indexOf(a)].correctIndex===a.selected).length;
@@ -917,7 +1056,11 @@ function topbar(){
         <span class="course">${COURSE.title}</span>
         <span class="unit">${COURSE.unit}</span>
       </div>
-      ${showScore ? `<div class="score-chip">Progreso: <strong>${answeredCount()}/${QUESTIONS.length}</strong> preguntas</div>` : ""}
+      ${showScore ? `<div class="topbar-right">
+        ${state.profile.emprendimiento ? `<div class="score-chip who-chip"><strong>${esc(state.profile.emprendimiento)}</strong></div>` : ""}
+        <div class="score-chip">Progreso: <strong>${answeredCount()}/${QUESTIONS.length}</strong></div>
+        <button class="reset-btn" onclick="resetAll()" title="Borrar el avance y empezar de nuevo">Reiniciar</button>
+      </div>` : ""}
     </div>
   </div>
   ${state.screen!=="welcome" ? stepper() : ""}
@@ -954,6 +1097,7 @@ function render(){
   `;
   window.scrollTo(0,0);
   attachHandlers();
+  saveState();
 }
 
 /* ---------- WELCOME ---------- */
@@ -966,7 +1110,18 @@ function renderWelcome(){
       <h1>${COURSE.title}</h1>
       <div class="subtitle">${COURSE.unit}</div>
       <p class="quote">Las grandes oportunidades no siempre están en lo que las personas dicen necesitar, sino en comprender profundamente lo que viven, hacen, sienten y esperan.</p>
-      <button class="btn btn-accent" onclick="go('before')">Iniciar experiencia →</button>
+      <div class="profile-form">
+        <div class="pf-title">Antes de iniciar, cuéntanos quién eres</div>
+        <div class="pf-grid">
+          <div><label for="pf-emp">Nombre del empresario(a)</label><input id="pf-emp" type="text" maxlength="80" autocomplete="name" placeholder="Ej.: Ana María Rojas" value="${esc(state.profile.empresario)}"></div>
+          <div><label for="pf-neg">Nombre del emprendimiento</label><input id="pf-neg" type="text" maxlength="80" placeholder="Ej.: Café de Origen SAS" value="${esc(state.profile.emprendimiento)}"></div>
+        </div>
+        <div class="pf-actions">
+          <button class="btn btn-accent" id="start-btn" onclick="startExperience()" ${state.profile.empresario.trim() && state.profile.emprendimiento.trim() ? "" : "disabled"}>${hasProgress() ? "Continuar donde quedé →" : "Iniciar experiencia →"}</button>
+        </div>
+        <div class="pf-hint">Tu avance se guarda automáticamente en este navegador.</div>
+        ${hasProgress() ? `<div class="resume-note">Tienes un avance guardado (${answeredCount()}/${QUESTIONS.length} preguntas). <button onclick="resetAll()">Empezar de cero</button></div>` : ""}
+      </div>
       <div class="hero-meta">
         <span class="hero-pill">Caso real de posgrado</span>
         <span class="hero-pill">12 preguntas de análisis</span>
@@ -1207,22 +1362,100 @@ function wordCount(str){
   return str.trim().split(/\s+/).filter(Boolean).length;
 }
 
-/* ---------- RESULTS ---------- */
+/* ---------- RESULTS: TABLERO EJECUTIVO ---------- */
+const AREA_SHORT = {diagnostico:"Diagnóstico", empatia:"Empatía", oportunidad:"Oportunidades", decision:"Decisión"};
+const AREA_ACTIONS = {
+  diagnostico:{t:"Haz el diagnóstico invertido de tu problema principal",
+    d:(n)=>`Escribe, para un problema real de ${n}, tres niveles separados: el síntoma medible (qué), el mecanismo (cómo) y la causa raíz (por qué). No propongas soluciones hasta tener la causa raíz respaldada por evidencia.`},
+  empatia:{t:"Contrasta lo que tus clientes dicen con lo que hacen",
+    d:(n)=>`Conversa con u observa a 3 clientes reales de ${n}. Registra al menos tres contradicciones entre lo que declaran y lo que efectivamente hacen; ahí suelen estar las necesidades latentes.`},
+  oportunidad:{t:"Formula tu oportunidad en formato POV y JTBD",
+    d:(n)=>`Redacta el enunciado Usuario / Necesidad / Insight de ${n} y describe el trabajo funcional, emocional y social que tu cliente "contrata" cuando te compra. Valídalo con un colega o cliente.`},
+  decision:{t:"Mapea tu ecosistema y prioriza con restricciones",
+    d:(n)=>`Identifica en ${n} quién usa, quién paga, quién decide y quién influye. Luego ordena tus próximas inversiones según la causa raíz, no según la presión de un solo actor.`}
+};
+const ZONE_COLORS = [
+  {from:0, to:70, color:"#a83b2e"},
+  {from:70, to:80, color:"#c58a1d"},
+  {from:80, to:90, color:"#3e6096"},
+  {from:90, to:100, color:"#2f7a4f"}
+];
+function scoreColor(v){ const z = ZONE_COLORS.find(z=>v>=z.from && v<(z.to===100?101:z.to)); return z?z.color:"#a83b2e"; }
+function areaStatus(r){ return r>=0.66 ? {cls:"ok",txt:"Dominado",color:"#2f7a4f"} : (r>=0.34 ? {cls:"mid",txt:"En desarrollo",color:"#c58a1d"} : {cls:"low",txt:"Por fortalecer",color:"#a83b2e"}); }
+
+function polar(cx,cy,r,v){ const a = Math.PI*(1 - v/100); return [cx + r*Math.cos(a), cy - r*Math.sin(a)]; }
+function arcPath(cx,cy,r,v1,v2){
+  const [x1,y1]=polar(cx,cy,r,v1), [x2,y2]=polar(cx,cy,r,v2);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+function bigGauge(score){
+  const cx=160, cy=160, r=118;
+  const zones = ZONE_COLORS.map(z=>`<path d="${arcPath(cx,cy,r,z.from+0.4,z.to-0.4)}" stroke="${z.color}" stroke-width="26" fill="none" opacity=".9"/>`).join("");
+  const ticks = [0,10,20,30,40,50,60,70,80,90,100].map(t=>{
+    const [x1,y1]=polar(cx,cy,r-20,t), [x2,y2]=polar(cx,cy,r-30,t), [lx,ly]=polar(cx,cy,r-44,t);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa3b2" stroke-width="1.5"/>
+      ${t%20===0?`<text x="${lx}" y="${ly+4}" font-size="11" fill="#5b6472" text-anchor="middle" font-family="Inter,sans-serif">${t}</text>`:""}`;
+  }).join("");
+  const [nx,ny]=polar(cx,cy,r-14,Math.max(0,Math.min(100,score)));
+  return `<svg viewBox="0 0 320 212" role="img" aria-label="Tacómetro: ${score} de 100">
+    <path d="${arcPath(cx,cy,r,0,100)}" stroke="#e4e7ec" stroke-width="30" fill="none"/>
+    ${zones}${ticks}
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(2)}" y2="${ny.toFixed(2)}" stroke="#0b1e3d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="11" fill="#0b1e3d"/><circle cx="${cx}" cy="${cy}" r="4" fill="#fff"/>
+    <text x="${cx}" y="${cy+46}" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="34" fill="#0b1e3d">${score}<tspan font-size="15" fill="#9aa3b2" font-weight="500">/100</tspan></text>
+  </svg>`;
+}
+function miniGauge(pct, color){
+  const cx=75, cy=72, r=56;
+  const val = Math.max(0,Math.min(100,pct));
+  const fill = val>0 ? `<path d="${arcPath(cx,cy,r,0,val)}" stroke="${color}" stroke-width="13" fill="none" stroke-linecap="round"/>` : "";
+  const [nx,ny]=polar(cx,cy,r-18,val);
+  return `<svg viewBox="0 0 150 100" role="img" aria-label="${val}%">
+    <path d="${arcPath(cx,cy,r,0,100)}" stroke="#e4e7ec" stroke-width="13" fill="none" stroke-linecap="round"/>
+    ${fill}
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(2)}" y2="${ny.toFixed(2)}" stroke="#0b1e3d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#0b1e3d"/>
+    <text x="${cx}" y="${cy+24}" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="19" fill="#0b1e3d">${val}%</text>
+  </svg>`;
+}
+function radarChart(keys, stats){
+  const cx=180, cy=150, R=105, n=keys.length;
+  const ang = i => -Math.PI/2 + i*2*Math.PI/n;
+  const pt = (i,v)=>[cx + R*v*Math.cos(ang(i)), cy + R*v*Math.sin(ang(i))];
+  const rings = [1/3,2/3,1].map(v=>`<polygon points="${keys.map((k,i)=>pt(i,v).map(x=>x.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#e4e7ec" stroke-width="1"/>`).join("");
+  const axes = keys.map((k,i)=>{ const [x,y]=pt(i,1); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e4e7ec"/>`; }).join("");
+  const target = `<polygon points="${keys.map((k,i)=>pt(i,0.67).map(x=>x.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#b25a36" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const vals = keys.map(k=>Math.max(0.04, stats[k].correct/stats[k].total));
+  const poly = `<polygon points="${keys.map((k,i)=>pt(i,vals[i]).map(x=>x.toFixed(1)).join(",")).join(" ")}" fill="rgba(44,76,124,0.28)" stroke="#1c3661" stroke-width="2.5"/>`;
+  const dots = keys.map((k,i)=>{ const [x,y]=pt(i,vals[i]); return `<circle cx="${x}" cy="${y}" r="4.5" fill="#1c3661"/>`; }).join("");
+  const labels = keys.map((k,i)=>{
+    const [x,y]=pt(i,1.2); const s=stats[k];
+    const anchor = Math.abs(x-cx)<5 ? "middle" : (x>cx?"start":"end");
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0b1e3d">${AREA_SHORT[k]}<tspan x="${x}" dy="14" font-weight="500" fill="#5b6472">${s.correct}/${s.total}</tspan></text>`;
+  }).join("");
+  return `<svg viewBox="0 0 360 300" role="img" aria-label="Radar de competencias">${rings}${axes}${target}${poly}${dots}${labels}</svg>`;
+}
+
 function renderResults(){
   const correct = correctCount();
   const total = QUESTIONS.length;
   const score = Math.round((correct/total)*100);
   const level = LEVELS.find(l=>score>=l.min && score<=l.max) || LEVELS[LEVELS.length-1];
+  const lvlColor = scoreColor(score);
+  const empName = esc(state.profile.empresario || "Participante");
+  const bizName = esc(state.profile.emprendimiento || "tu emprendimiento");
+  const fecha = new Date(state.finishedAt || Date.now()).toLocaleDateString("es-CO",{day:"numeric", month:"long", year:"numeric"});
 
+  const keys = Object.keys(CONCEPT_CLUSTERS);
   const clusterStats = {};
-  Object.keys(CONCEPT_CLUSTERS).forEach(k=>clusterStats[k]={correct:0,total:0});
+  keys.forEach(k=>clusterStats[k]={correct:0,total:0});
   QUESTIONS.forEach((q,i)=>{
     clusterStats[q.concept].total++;
     if(state.answers[i].selected===q.correctIndex) clusterStats[q.concept].correct++;
   });
-
-  const good = Object.keys(clusterStats).filter(k=>clusterStats[k].total>0 && (clusterStats[k].correct/clusterStats[k].total)>=0.67);
-  const weak = Object.keys(clusterStats).filter(k=>clusterStats[k].total>0 && (clusterStats[k].correct/clusterStats[k].total)<0.67);
+  const ratio = k => clusterStats[k].total ? clusterStats[k].correct/clusterStats[k].total : 0;
+  const good = keys.filter(k=>ratio(k)>=0.66);
+  const weak = keys.filter(k=>ratio(k)<0.66).sort((a,b)=>ratio(a)-ratio(b));
 
   const missedTypes = [...new Set(QUESTIONS.filter((q,i)=>state.answers[i].selected!==q.correctIndex).map(q=>q.errorType))].slice(0,4);
 
@@ -1232,85 +1465,138 @@ function renderResults(){
     else earned = b.questions.filter(i=>state.answers[i].selected===QUESTIONS[i].correctIndex).length >= 2;
     return {...b, earned};
   });
-
+  const badgeCount = earnedBadges.filter(b=>b.earned).length;
+  const justified = state.answers.filter(a=>wordCount(a.justification)>=20).length;
   const nextChallenge = NEXT_CHALLENGE.find(n=>score>=n.min) || NEXT_CHALLENGE[NEXT_CHALLENGE.length-1];
 
-  const wellDone = good.length ? good.map(k=>CONCEPT_CLUSTERS[k].label).join(", ") : "estás construyendo tu base conceptual — repasa el caso con calma";
-  const toStrengthen = weak.length ? weak.map(k=>CONCEPT_CLUSTERS[k].label).join(", ") : "ningún área crítica: mantén el nivel de rigor en casos futuros";
+  // Plan de acción: primero brechas (alta), luego consolidación, cierre con el desafío del nivel
+  const plazos = ["Esta semana","Próximos 15 días","Próximos 30 días","Próximos 45 días","Próximos 60 días"];
+  const steps = [];
+  weak.forEach(k=>steps.push({t:AREA_ACTIONS[k].t, d:AREA_ACTIONS[k].d(bizName), prio: ratio(k)<0.34?"alta":"media", area:CONCEPT_CLUSTERS[k].label}));
+  if(weak.length===0){
+    good.slice(0,2).forEach(k=>steps.push({t:"Consolida: "+AREA_ACTIONS[k].t.charAt(0).toLowerCase()+AREA_ACTIONS[k].t.slice(1), d:AREA_ACTIONS[k].d(bizName), prio:"base", area:CONCEPT_CLUSTERS[k].label}));
+  }
+  steps.push({t:"Desafío de tu nivel", d:nextChallenge.text, prio: score<70?"alta":(score<90?"media":"base"), area:level.name});
+  steps.push({t:"Mide y vuelve a evaluar", d:`Define un indicador que muestre si la necesidad identificada en ${bizName} es real (uso, recompra, permanencia o recomendación), revísalo en 30 días y repite esta experiencia para comparar tu puntaje.`, prio:"base", area:"Seguimiento"});
+  const prioTxt = {alta:"Prioridad alta", media:"Prioridad media", base:"Consolidación"};
 
   return `
-  <section class="container screen" style="padding:36px 24px 64px;">
-    <div class="score-hero">
-      <span class="eyebrow" style="color:var(--terra-light);">Resultado de tu experiencia</span>
-      <div class="score-num">${score}<span>/100</span></div>
-      <div class="level-name">${level.name}</div>
-      <p class="level-desc">${level.desc}</p>
+  <section class="container screen" style="padding:30px 24px 64px;">
+
+    <div class="dash-head">
+      <div>
+        <span class="eyebrow">Informe ejecutivo de diagnóstico · Unidad 2</span>
+        <h2>${bizName}</h2>
+        <div class="dmeta">
+          <div><span>Empresario(a)</span><strong>${empName}</strong></div>
+          <div><span>Fecha</span><strong>${fecha}</strong></div>
+          <div><span>Nivel alcanzado</span><strong>${level.name}</strong></div>
+        </div>
+      </div>
+      <button class="btn btn-accent no-print" onclick="window.print()">Descargar PDF</button>
     </div>
 
-    <div class="stat-grid">
-      <div class="stat-card"><div class="n">${correct}</div><div class="l">Respuestas correctas</div></div>
-      <div class="stat-card"><div class="n">${total-correct}</div><div class="l">Por revisar</div></div>
-      <div class="stat-card"><div class="n">${score}%</div><div class="l">Porcentaje de logro</div></div>
-      <div class="stat-card"><div class="n">${total}</div><div class="l">Preguntas analizadas</div></div>
-    </div>
-
-    <div class="card mt-24">
-      <h3>Conceptos por área</h3>
-      <div class="concept-list">
-        ${Object.keys(clusterStats).map(k=>{
-          const s=clusterStats[k]; const ratio=s.correct/s.total; const cls= ratio>=0.67?"good":"weak";
-          return `<div class="concept-item ${cls}"><span class="mark">${ratio>=0.67?"✓":"△"}</span><span><strong>${CONCEPT_CLUSTERS[k].label}</strong> — ${s.correct}/${s.total} · ${CONCEPT_CLUSTERS[k].desc}</span></div>`;
-        }).join("")}
+    <div class="dash-row r-hero">
+      <div class="panel gauge-wrap">
+        <h3>Índice de creación de valor</h3>
+        <div class="psub">Puntaje global sobre 100</div>
+        ${bigGauge(score)}
+        <span class="level-pill" style="background:${lvlColor}">${level.name}</span>
+        <p class="level-desc2">${level.desc}</p>
+      </div>
+      <div class="panel">
+        <h3>Indicadores clave</h3>
+        <div class="psub">Resumen de desempeño en el caso Vitalis</div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kv">${correct}<small>/${total}</small></div><div class="kl">Respuestas correctas</div><div class="kbar"><span style="width:${correct/total*100}%;background:#2f7a4f"></span></div></div>
+          <div class="kpi"><div class="kv">${total-correct}</div><div class="kl">Decisiones por revisar</div><div class="kbar"><span style="width:${(total-correct)/total*100}%;background:#a83b2e"></span></div></div>
+          <div class="kpi"><div class="kv">${good.length}<small>/${keys.length}</small></div><div class="kl">Áreas dominadas</div><div class="kbar"><span style="width:${good.length/keys.length*100}%;background:#3e6096"></span></div></div>
+          <div class="kpi"><div class="kv">${badgeCount}<small>/${BADGES.length}</small></div><div class="kl">Insignias obtenidas</div><div class="kbar"><span style="width:${badgeCount/BADGES.length*100}%;background:#b25a36"></span></div></div>
+        </div>
+        <div class="kpi mt-16" style="background:var(--white)"><div class="kl" style="margin:0">Justificaciones argumentadas (20+ palabras): <strong style="color:var(--navy-900)">${justified} de ${total}</strong></div><div class="kbar"><span style="width:${justified/total*100}%;background:#a5822f"></span></div></div>
       </div>
     </div>
 
-    <div class="card mt-16">
-      <h3>Insignias obtenidas</h3>
-      <div class="badge-grid">
-        ${earnedBadges.map(b=>`
-          <div class="badge ${b.earned?'earned':''}">
-            <div class="bico">${b.icon}</div>
-            <div class="bname">${b.name}</div>
-            <div class="bdesc">${b.desc}</div>
-          </div>
-        `).join("")}
+    <div class="panel mt-16">
+      <h3>Desempeño por competencia</h3>
+      <div class="psub">Cada área se evalúa con 3 preguntas. Se considera dominada con 2 de 3 aciertos (67%).</div>
+      <div class="area-gauges">
+        ${keys.map(k=>{ const r=ratio(k); const st=areaStatus(r); return `
+          <div class="area-g">
+            <div class="an">${CONCEPT_CLUSTERS[k].label}</div>
+            ${miniGauge(Math.round(r*100), st.color)}
+            <span class="status ${st.cls}">${st.txt}</span>
+          </div>`; }).join("")}
       </div>
     </div>
 
-    <div class="card mt-16">
-      <h3>Diagnóstico personalizado</h3>
-      <div class="diag-grid">
-        <div class="diag-item"><div class="q">1. ¿Qué hiciste bien?</div><div class="a">Demostraste dominio en: ${wellDone}.</div></div>
-        <div class="diag-item"><div class="q">2. ¿Qué conceptos comprendiste mejor?</div><div class="a">${good.length? CONCEPT_CLUSTERS[good[0]].label + " — " + CONCEPT_CLUSTERS[good[0]].desc : "Aún ningún área supera el umbral de dominio; repasa el caso con las pistas de retroalimentación."}</div></div>
-        <div class="diag-item"><div class="q">3. ¿Qué conceptos necesitas fortalecer?</div><div class="a">${toStrengthen}.</div></div>
-        <div class="diag-item"><div class="q">4. ¿Qué tipo de errores cometiste?</div><div class="a">${missedTypes.length ? missedTypes.map(t=>"• "+t).join("<br>") : "No se detectaron patrones de error relevantes: tu análisis fue consistente."}</div></div>
-        <div class="diag-item"><div class="q">5. ¿Cómo puedes mejorar tu capacidad de identificar necesidades?</div><div class="a">Antes de aceptar una necesidad como válida, contrástala con al menos dos fuentes de evidencia (comportamiento, datos y discurso) y pregúntate si estás describiendo un síntoma, un mecanismo o una causa raíz.</div></div>
-        <div class="diag-item"><div class="q">6. ¿Cómo puedes aplicar este aprendizaje a tu contexto profesional?</div><div class="a">Usa el mismo protocolo con un problema real de tu sector: separa lo que las personas dicen de lo que hacen, identifica al verdadero decisor del ecosistema, y formula tu hipótesis en formato POV antes de proponer soluciones. Podrás practicarlo en la siguiente sección.</div></div>
+    <div class="dash-row r-2">
+      <div class="panel radar-wrap">
+        <h3>Perfil de competencias</h3>
+        <div class="psub">Área sombreada: tu resultado · Línea punteada: umbral de dominio</div>
+        ${radarChart(keys, clusterStats)}
+      </div>
+      <div class="panel">
+        <h3>Mapa de decisiones</h3>
+        <div class="psub">Resultado de cada una de las 12 preguntas del caso</div>
+        <div class="qmap">
+          ${QUESTIONS.map((q,i)=>{ const ok = state.answers[i].selected===q.correctIndex; return `<div class="qcell ${ok?"ok":"ko"}" title="${esc(q.conceptLabel)}"><b>${i+1}</b>${({diagnostico:"Diagnóst.",empatia:"Empatía",oportunidad:"Oportun.",decision:"Decisión"})[q.concept]}</div>`; }).join("")}
+        </div>
+        <div class="qlegend"><span><i style="background:var(--good)"></i>Acertada</span><span><i style="background:var(--bad)"></i>Por revisar</span></div>
+        <div class="badge-row mt-16">
+          ${earnedBadges.map(b=>`<div class="badge ${b.earned?'earned':''}" style="padding:12px 8px"><div class="bico" style="width:34px;height:34px;font-size:15px">${b.icon}</div><div class="bname" style="font-size:11px">${b.name}</div></div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mt-16">
+      <h3>Diagnóstico</h3>
+      <div class="psub">Lectura de tus decisiones frente a la evidencia del caso</div>
+      <div class="dash-row r-3" style="margin-top:4px">
+        <div class="diag-col c-good"><h4>Fortalezas</h4><ul>
+          ${good.length ? good.map(k=>`<li><strong>${CONCEPT_CLUSTERS[k].label}:</strong> ${CONCEPT_CLUSTERS[k].desc}</li>`).join("") : "<li>Aún ninguna área supera el umbral de dominio. Es un punto de partida: repasa el caso con las pistas de retroalimentación.</li>"}
+        </ul></div>
+        <div class="diag-col c-weak"><h4>Brechas a cerrar</h4><ul>
+          ${weak.length ? weak.map(k=>`<li><strong>${CONCEPT_CLUSTERS[k].label}</strong> (${clusterStats[k].correct}/${clusterStats[k].total}): ${CONCEPT_CLUSTERS[k].desc}</li>`).join("") : "<li>No hay áreas críticas. Mantén el mismo rigor en casos futuros.</li>"}
+        </ul></div>
+        <div class="diag-col c-err"><h4>Patrones de error</h4><ul>
+          ${missedTypes.length ? missedTypes.map(t=>`<li>${t}</li>`).join("") : "<li>No se detectaron patrones de error: tu análisis fue consistente.</li>"}
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="panel mt-16">
+      <h3>Plan de acción para ${bizName}</h3>
+      <div class="psub">Pasos a seguir, en orden de prioridad</div>
+      <div class="plan">
+        ${steps.map((st,i)=>`
+          <div class="plan-step">
+            <div class="pn">${i+1}</div>
+            <div><div class="pt">${st.t}</div><div class="pd">${st.d}</div></div>
+            <div class="pmeta"><span class="prio ${st.prio}">${prioTxt[st.prio]}</span><span class="plazo">${plazos[Math.min(i,plazos.length-1)]}</span></div>
+          </div>`).join("")}
       </div>
     </div>
 
     ${state.initialHypothesis ? `
-    <div class="card mt-16">
+    <div class="panel mt-16">
       <h3>Tu hipótesis inicial vs. la síntesis del caso</h3>
       <div class="hyp-compare">
-        <div class="compare-col"><h5>Lo que escribiste al iniciar</h5><p>${state.initialHypothesis}</p></div>
+        <div class="compare-col"><h5>Lo que escribiste al iniciar</h5><p>${esc(state.initialHypothesis)}</p></div>
         <div class="compare-col"><h5>Síntesis orientadora (no la única lectura posible)</h5><p>La evidencia converge en que la necesidad explícita —acceso a citas médicas— es real, pero secundaria. La necesidad latente predominante combina tranquilidad para el cuidador (que paga y decide) y acompañamiento/dignidad para el adulto mayor (que prefiere ser buscado, no buscar). El producto que gana no es el que más funciones médicas ofrece, sino el que mejor resuelve ese trabajo emocional y social.</p></div>
       </div>
     </div>` : ""}
 
-    <div class="challenge-box">
-      <span class="eyebrow">Tu siguiente desafío</span>
-      <p>${nextChallenge.text}</p>
-    </div>
+    <div class="dash-foot">${COURSE.title} · ${COURSE.unit} · Elaborado por Catalina Olaya Méndez</div>
 
     <div class="case-cta">
       <button class="btn btn-ghost" onclick="go('kase')">← Revisar el caso</button>
+      <button class="btn btn-ghost" onclick="window.print()">Descargar PDF</button>
       <button class="btn btn-primary" onclick="go('debate')">Ir al debate académico →</button>
     </div>
   </section>`;
 }
 
-/* ---------- DEBATE ---------- */
 function renderDebate(){
   return `
   <section class="container screen" style="padding:36px 24px 64px;">
@@ -1396,6 +1682,8 @@ function buildSummaryText(){
   const d = state.appData;
   let lines = [];
   lines.push(`LLEVA EL APRENDIZAJE A TU INDUSTRIA`);
+  lines.push(`Empresario(a): ${state.profile.empresario || ""}`);
+  lines.push(`Emprendimiento: ${state.profile.emprendimiento || ""}`);
   lines.push(`Sector: ${d.sector}`);
   lines.push("");
   APP_FIELDS.forEach(f=>{ lines.push(f.q); lines.push(d[f.k] || "(sin respuesta)"); lines.push(""); });
@@ -1437,11 +1725,39 @@ function nextQuestion(){
     state.qIndex++;
     render();
   } else {
+    if(!state.finishedAt) state.finishedAt = new Date().toISOString();
     go("results");
   }
 }
 
+function startExperience(){
+  const e1 = document.getElementById("pf-emp"), e2 = document.getElementById("pf-neg");
+  if(e1) state.profile.empresario = e1.value.trim();
+  if(e2) state.profile.emprendimiento = e2.value.trim();
+  if(!state.profile.empresario || !state.profile.emprendimiento) return;
+  let target = "before";
+  if(state.finishedAt) target = "results";
+  else if(answeredCount()>0) target = "questions";
+  go(target);
+}
+
 function attachHandlers(){
+  // Perfil (bienvenida)
+  ["pf-emp","pf-neg"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("input", ()=>{
+      state.profile.empresario = (document.getElementById("pf-emp").value||"");
+      state.profile.emprendimiento = (document.getElementById("pf-neg").value||"");
+      const b = document.getElementById("start-btn");
+      if(b) b.disabled = !(state.profile.empresario.trim() && state.profile.emprendimiento.trim());
+      saveState();
+    });
+    el.addEventListener("keydown", (ev)=>{ if(ev.key==="Enter") startExperience(); });
+  });
+  // Guardado continuo de todo lo que se escribe
+  document.querySelectorAll("textarea, select").forEach(t=>t.addEventListener("input", ()=>setTimeout(saveState,0)));
+
   // Case tabs
   document.querySelectorAll(".tab-btn").forEach(btn=>{
     btn.addEventListener("click", ()=>{ state.caseTab = btn.getAttribute("data-tab"); render(); });
