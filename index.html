@@ -487,7 +487,7 @@
   .badge-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
   .dash-foot{font-size:11.5px; color:var(--gray-400); text-align:center; margin-top:18px;}
 
-  @media (max-width:860px){
+  @media screen and (max-width:860px){
     .dash-row.r-hero, .dash-row.r-2, .dash-row.r-3{grid-template-columns:1fr;}
     .area-gauges{grid-template-columns:1fr 1fr;}
     .qmap{grid-template-columns:repeat(4,1fr);}
@@ -504,7 +504,10 @@
     @page{size:A4; margin:12mm;}
     body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
     .topbar, .stepper-wrap, footer.appfoot, .no-print, .case-cta{display:none !important;}
-    .panel, .plan-step, .dash-head, .area-g, .diag-col{break-inside:avoid; box-shadow:none;}
+    .panel{box-shadow:none;}
+    .plan-step, .dash-head, .area-g, .diag-col, .kpi, .radar-wrap, .gauge-wrap{break-inside:avoid;}
+    .panel h3, .panel .psub{break-after:avoid;}
+    html{zoom:.86;}
     .dash-row > *, .area-gauges > *, .kpi-grid > *, .qmap > *, .badge-row > *{min-width:0;}
   .dash-row.r-hero{grid-template-columns:1.15fr 1fr;}
     .dash-row.r-2{grid-template-columns:1fr 1fr;}
